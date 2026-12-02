@@ -228,7 +228,7 @@ viagem no tempo do Delta.
 | Gatilho | Medido | Disparou? |
 |---|---|---|
 | A fonte mudar com frequência menor que um dia, ou a Squad corrigir linhas direto no banco | A PRF continua republicando 2026 uma vez por mês (lotes de 21/10 e 18/11), e ninguém corrigiu linha à mão | Não |
-| Uma migração renomear, remover ou alargar coluna numa view vigente | As migrações depois da E2 (`V0013`, IBGE; `V0014`, relevo da #59) só criam schemas novos. As views vigentes não mudaram | Não |
+| Uma migração renomear, remover ou alargar coluna numa view vigente | As migrações depois da E2 (`V0013`, IBGE; `V0030`, relevo da #59) só criam schemas novos. As views vigentes não mudaram | Não |
 | A republicação de um ano em B passar de 60 s, ou a recarga completa passar de 10 min | Não medido de novo. O volume da origem quase não mudou (2,7 → 2,8 GB) | Não avaliado |
 | A Q1 lida do Parquet passar de 1 s | Não medido de novo | Não avaliado |
 | **Um consumidor da camada (E3 ou E4) não ler Delta** | **Nenhum consumidor da E3 e da E4 lê o Delta.** O dbt lê as views vigentes do PostgreSQL; o painel e o ETL reverso (ADR 0006) leem `analitico_marts`, também no PostgreSQL. O Delta só é lido pelos testes da E2 (`tests/test_ingestao_lote.py`, `tests/test_cdc.py`) e pela medição (`bench/medicao_e2.py`) | **Sim** |
