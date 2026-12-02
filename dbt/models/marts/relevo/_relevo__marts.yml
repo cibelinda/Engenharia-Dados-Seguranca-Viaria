@@ -40,6 +40,6 @@ models:
       - name: tipo_relevo
         data_tests: [unique, not_null]
       - name: pontos_negros
-        description: "Trechos com pelo menos ponto_negro_min_anos (padrão 3) anos entre os 50 mais graves."
+        description: "Trechos com ponto_negro na mart_persistencia_trecho (3 anos ou mais entre os 50 mais graves; macro metrica_ponto_negro)."
       - name: razao
         description: "pct_pontos_negros / pct_demais_trechos. Acima de 1: mais pontos negros do que o esperado."

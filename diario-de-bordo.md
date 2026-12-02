@@ -290,5 +290,6 @@ não **por quê**. Pediu um mapa, o relevo (planícies, serras, planaltos) e o t
 - **Sem altitude e declividade:** a PRF já registra aclive e declive em cada acidente
   (`tracado_via`). O que faltava era o nome do relevo, e isso só o IBGE tem.
 - **Shapefile lido em Python puro**, sem GDAL, para não mexer no `requirements.txt` compartilhado.
-- **Ponto negro** = 3 anos ou mais no top 50, por enquanto como variável do dbt
-  (`ponto_negro_min_anos`), até a `mart_persistencia_trecho` (#53) entrar na `main`.
+- **Ponto negro** = 3 anos ou mais no top 50. O relevo começou com uma variável própria do dbt e
+  passou a ler a coluna `ponto_negro` da `mart_persistencia_trecho` quando a regra foi para a
+  camada de métricas (#58), para ela ficar num lugar só.
