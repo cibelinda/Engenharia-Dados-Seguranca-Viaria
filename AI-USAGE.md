@@ -501,17 +501,109 @@ entradas acima. Se a parte não usou IA, escreva isso no lugar.
   contrato conferidos com as colunas da `mart_risco_trecho_ano`.
 - **Quem revisou:** [revisora do PR da #51]
 
+#### 2026-11-24 — LGPD e controle de acesso (#52)
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** `db/migrations/V0020__acesso.sql`, `painel/app.py`, `compose/painel.yml`,
+  `docs/e4/lgpd.md` e `docs/e4/acesso.md`
+- **O que foi pedido:** apoio na migração dos papéis (painel só leitura, recorte de linha por UF
+  e de coluna na `pessoa`), na troca do painel para o `painel_leitor` e para a
+  `mart_persistencia_trecho`, e na medição do risco de reidentificação.
+- **O que foi aproveitado:** a migração, o ajuste do painel e os dois documentos, revisados antes
+  do commit.
+- **Como foi verificado:** num banco carregado com os 20 anos: o mesmo `SELECT` com cada papel
+  (27 UFs, só DF, só SC), os erros de permissão nas colunas e tabelas bloqueadas, o painel
+  respondendo com o `painel_leitor` depois de dois `dbt build` seguidos, e as porcentagens de
+  reidentificação refeitas pela consulta que está no `lgpd.md`.
+- **Quem revisou:** [revisora do PR da #52]
+
+#### 2026-11-24 — Mapa dos pontos negros (#57)
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** `dbt/models/marts/mapa/`, testes `dbt/tests/mapa_*`, `painel/app.py` e
+  `docs/e4/mapa.md`
+- **O que foi pedido:** apoio nas tabelas do mapa e na aba nova do painel, a partir do contrato
+  da #57.
+- **O que foi aproveitado:** os três modelos, os testes, a aba do mapa com a ficha do trecho e a
+  documentação, revisados antes do commit.
+- **Como foi verificado:** `dbt build` dos modelos do mapa (20 itens passando) num banco carregado;
+  o painel rodado com a ferramenta de teste do Streamlit, como `painel_leitor`, com os filtros e
+  as camadas ligadas e desligadas.
+- **Quem revisou:** [revisora do PR da #57]
+
 &nbsp;
 
 ### Métricas, catálogo e linhagem — Cibelly
 
-[preencher no PR da #53]
+#### 2026-11-10 — Camada de métricas, catálogo e linhagem (#53)
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** `dbt/macros/metricas.sql`, `dbt/models/metricas/`, `dbt/models/marts/trecho/`
+  (`mart_persistencia_trecho` e a coluna `no_top_50` da `mart_risco_trecho_ano`),
+  `dbt/models/exposures.yml`, as descrições nos `.yml` dos modelos e das fontes, os testes
+  `dbt/tests/metrica_*` e `trecho_persistencia_coerente`, `docs/e4/metricas.md` e
+  `docs/e4/linhagem.md`
+- **O que foi pedido:** a parte da #53, depois de uma leitura do projeto inteiro: cada métrica
+  definida num lugar só, a `mart_persistencia_trecho` no lugar da conta que o painel fazia, o teste
+  de que a métrica bate, o catálogo publicado no `dbt docs` e a linhagem da PRF e do IBGE até o
+  painel e o ETL reverso.
+- **O que foi aproveitado:** o código, os testes e a documentação, revisados antes do commit. As
+  decisões de desenho saíram da conversa: a regra em macros, chamadas pelos modelos, e a
+  especificação do MetricFlow só para agregar (sem `dbt-metricflow`, que a base pede para combinar
+  no grupo); o ano parcial e os empates contando no top 50, e `graves_no_total` com o significado
+  que tinha no painel, para a métrica mudar de lugar e não de valor. Duas mudanças pequenas fora da
+  lista de arquivos da parte, para a regra ficar num lugar só: o `mart_risco_municipio_ano` chama
+  as macros de "grave" e da taxa (mesmo valor), e o `dbt/tests/LEIA-ME.txt` cita o prefixo
+  `metrica_*`.
+- **Como foi verificado:** o `dbt build` completo no banco carregado com os 20 anos, 91 de 91
+  passando. Cada teste novo foi quebrado de propósito (top 49, "grave" só com morto, taxa por 10
+  mil, `graves_no_total` de todos os anos) e falhou; os números estão no `metricas.md`. O `dbt
+  parse` barrou uma métrica que apontava para uma medida inexistente, prova de que a camada
+  semântica é validada no build. O `dbt docs generate` e o `serve` rodaram com o comando do
+  `linhagem.md`, e todas as colunas das tabelas lidas pelo painel aparecem descritas no catálogo e
+  no `COMMENT` do banco. Na primeira versão, a descrição da fonte `ibge.populacao` citava só a
+  variável 93 do SIDRA; corrigido para 9324 nas estimativas, conferindo no código da ingestão.
+- **Quem revisou:** [revisora do PR da #53]
+
+#### 2026-11-25 — Perfil dos trechos e comparação dos pontos negros (#58)
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** `dbt/models/intermediate/trecho/`, `mart_perfil_trecho` e `mart_perfil_comparacao`, a
+  coluna `ponto_negro` da `mart_persistencia_trecho`, `tracado_via` na `fct_ocorrencia`,
+  `dbt/macros/metricas.sql`, `dbt/models/metricas/`, `dbt/models/exposures.yml`, os testes
+  `dbt/tests/trecho_perfil_*` e `metrica_ponto_negro_bate`, e a documentação (`docs/e4/perfil.md`,
+  `metricas.md`, `linhagem.md` e esta entrada)
+- **O que foi pedido:** primeiro pedi uma explicação do repositório e que o Claude visse se ainda
+  tinha issue minha aberta. Era a #58. Pedi para fazer com qualidade, analisando e decidindo antes
+  de sair escrevendo. No fim, pedi que me explicasse de forma simples o que fez e por quê, e que
+  ajudasse a escrever esta entrada.
+- **O que foi aproveitado:** o código, os testes e a documentação. Aqui quem escreveu foi o Claude,
+  e as decisões abaixo foram propostas por ele depois de medir o banco; eu segui com elas depois da
+  explicação, e o grupo ainda pode mudar no PR:
+  - o declive só conta no BAT, porque o BR-Brasil não registrava (contando tudo, daria 2,3% nos
+    pontos negros, e o certo é 5,5%);
+  - acidente sem a informação fica fora da conta, em vez de virar "não";
+  - ficaram duas colunas de causa: a do contrato e uma só de 2021 em diante, porque a PRF parou de
+    usar "Falta de atenção à condução" em 2020 e ela ainda aparecia em primeiro em 66 dos 96 pontos
+    negros;
+  - causa e tipo só aparecem com 10 ou mais graves, por ser pouco dado e pelo cuidado da LGPD;
+  - duas coisas saíram da lista de arquivos da issue: o `tracado_via` no fato e uma view
+    intermediária, para a regra de cada atributo não ficar escrita duas vezes.
+
+  O que mais me chamou atenção foi o resultado: a issue imaginava os pontos negros em pista simples,
+  e deu o contrário (23,8% contra 70,4%). Eles são, na maioria, travessia urbana.
+- **Como foi verificado:** os testes foram rodados pelo Claude, numa cópia do banco com os 20 anos,
+  porque o meu disco está quase cheio e o `dbt build` podia travar no meio. Passaram 134 de 134. Os
+  números foram recontados por outro caminho, trecho a trecho, e 11 quebras de propósito foram
+  percebidas pelos testes (a tabela está no `perfil.md`). Numa delas o teste de vocabulário nem
+  tinha rodado, por ficar fora da seleção, e foi preciso rodar de novo. O painel foi aberto com a
+  ferramenta de teste do Streamlit, como `painel_leitor`, sem erro; no log aparece um aviso porque a
+  ficha mistura número e texto, que não foi corrigido por ser arquivo da parte da Ana.
+- **Quem revisou:** [revisora do PR da #58]
 
 &nbsp;
 
 ### ETL reverso, ADR 0006 e revisão dos ADRs — Maria Clara
-
-[preencher no PR da #54]
 
 #### 2026-11-18 a 2026-11-23 — Relevo dos trechos (#59, PRs #60 e #61)
 
@@ -535,3 +627,26 @@ entradas acima. Se a parte não usou IA, escreva isso no lugar.
   Noronha. Duas falhas da primeira versão foram corrigidas antes do PR: números estourados no
   `.dbf` (`*****`) e polígonos que o `ST_BuildArea` não remontava.
 - **Quem revisou:** [revisora dos PRs #60 e #61]
+
+#### 2026-11-23 — ETL reverso, ADR 0006, revisão dos ADRs e diário (#54)
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** `orquestracao/etl_reverso.py` e o asset `etl_reverso_trechos_criticos`
+  (`orquestracao/definitions.py`, `compose/orquestracao.yml`, `orquestracao/Dockerfile`), a
+  medição `orquestracao/medicao/medicao_adr0006.py`, o ADR 0006, `docs/e4/etl-reverso.md`, as
+  seções "Revisão de 2026-11-23" dos ADRs 0001 a 0005, o `docs/adr/index.md` e o diário das
+  semanas 14 a 16.
+- **O que foi pedido:** fazer a #54 inteira. Duas escolhas ficaram comigo: o consumidor (a PRF de
+  cada UF, e não o DNIT) e deixar o formato ser decidido pela medição, em vez de escolher antes.
+- **O que foi aproveitado:** o ETL reverso (CSV por UF, troca atômica do link `atual`, só escreve
+  quando o dado muda), a medição das três opções, o texto do ADR 0006 e do `etl-reverso.md`, e a
+  revisão dos gatilhos.
+- **Como foi verificado:** o ETL rodou no banco local com os modelos da #53 construídos a partir
+  da branch da Cibelly (91 testes do dbt passando): 135 trechos, 21 UFs, e a segunda execução sem
+  mudança manteve a geração. O asset foi materializado pelo próprio Dagster
+  (`dagster asset materialize`). O caso do destino fora do ar foi medido tirando a permissão de
+  escrita da pasta. Cada número dos gatilhos foi medido no banco em 23/11 (tamanho por schema, Q2
+  com `EXPLAIN ANALYZE`, persistência de 2016 para 2017, lotes de carga, relatório do download),
+  e dois erros da primeira versão foram corrigidos antes do PR: o BR-Brasil tem 20 arquivos, e não
+  40, e o segundo lote de 2016 é de 18/11, sem prova de que veio do backfill.
+- **Quem revisou:** [revisora do PR da #54]
