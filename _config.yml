@@ -54,6 +54,9 @@ exclude:
   - blackspot/
   - compose/
   - db/
+  - dbt/
+  - orquestracao/
+  - painel/
   - tests/
   - Dockerfile
   - docker-compose.yml
