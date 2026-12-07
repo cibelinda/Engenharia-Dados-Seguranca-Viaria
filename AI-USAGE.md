@@ -665,3 +665,27 @@ entradas acima. Se a parte não usou IA, escreva isso no lugar.
   e dois erros da primeira versão foram corrigidos antes do PR: o BR-Brasil tem 20 arquivos, e não
   40, e o segundo lote de 2016 é de 18/11, sem prova de que veio do backfill.
 - **Quem revisou:** [revisora do PR da #54]
+
+#### 2026-12-07 — Painel mais didático e cálculos do painel no dbt
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** `painel/app.py` (rótulos, gráficos em Altair, abas "Trechos mais graves" e
+  "Municípios mais perigosos" refeitas, causas na ficha do trecho, dica e clique no mapa, relevo
+  retirado da tela); no dbt, `municipio_principal` na `dim_trecho`, `no_top_20` na
+  `mart_risco_municipio_ano`, as tabelas `mart_lista_trecho_ano`, `mart_lista_municipio_ano`,
+  `mart_resumo_ano`, `mart_causa_ano`, `mart_causa_trecho_ano`, `mart_causa_trecho`,
+  `mart_causa_municipio_ano` e `mart_causa_lista_municipio_ano`, três macros novas em
+  `macros/metricas.sql`, quatro testes, o exposure do painel e `docs/e4/metricas.md`.
+- **O que foi pedido:** deixar o painel mais claro (sem nome de issue, colunas com nome legível,
+  gráficos fáceis de ler, causas dos acidentes, nome do trecho ao passar o mouse) e, depois, levar
+  para o dbt os números que o painel passou a calcular, como pede o contrato da E4.
+- **O que foi aproveitado:** as abas refeitas como resumo + "quais são" + "se mantêm" (grade ano a
+  ano) + "por quê" (causas), o município antes do nome do trecho e as tabelas do dbt. O relevo saiu
+  do painel por decisão minha: é comparação, e não causa dos pontos negros.
+- **Como foi verificado:** `dbt build` completo com 187 testes passando e 1 aviso (o do relevo, que
+  já existia). Os testes novos conferem as listas, as causas e o resumo contra as tabelas de
+  origem. O texto do painel (inclusive rótulos e números dos gráficos) foi comparado antes e
+  depois da migração para o dbt: igual, exceto a ordem de duas causas empatadas, que agora
+  desempatam pelo nome. Telas conferidas por captura no navegador. Na migração apareceu um rótulo
+  errado (`graves_no_total` soma só os anos no top 50), corrigido.
+- **Quem revisou:** Maria Clara
