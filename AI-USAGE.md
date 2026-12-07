@@ -601,6 +601,21 @@ entradas acima. Se a parte não usou IA, escreva isso no lugar.
   ficha mistura número e texto, que não foi corrigido por ser arquivo da parte da Ana.
 - **Quem revisou:** [revisora do PR da #58]
 
+#### 2026-12-07 — Slides da apresentação final
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** `apresentacao/index.html` (29 slides em HTML, sem dependência externa) e o cartão
+  "Apresentação final" no `index.md`.
+- **O que foi pedido:** uma apresentação para as três apresentarem, na ordem em que o projeto
+  aconteceu (E1, Release 1, E2, E3, E4 e enriquecimento), publicada no site, e um roteiro de falas
+  fora do repositório.
+- **O que foi aproveitado:** os slides inteiros e a divisão de falas por quem fez cada parte.
+- **Como foi verificado:** todo número dos slides foi tirado do diário de bordo, dos ADRs e dos
+  documentos das entregas (`docs/e2`, `docs/e3`, `docs/e4`), sem medição nova. Os 29 slides foram
+  renderizados no Chrome sem cabeça e conferidos um a um (texto cortado, sobreposição). As cores
+  dos gráficos (coral e roxo) foram conferidas para daltonismo com um validador de paleta.
+- **Quem revisou:** [revisora do PR]
+
 &nbsp;
 
 ### ETL reverso, ADR 0006 e revisão dos ADRs — Maria Clara

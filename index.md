@@ -48,6 +48,10 @@ guarda o histórico em vez de sobrescrever.
 ## Explore
 
 <div class="cartoes" markdown="0">
+  <a class="cartao" href="{{ '/apresentacao/' | relative_url }}">
+    <span class="cartao-titulo">Apresentação final</span>
+    <span class="cartao-texto">Os slides da defesa: o projeto na ordem em que aconteceu, da E1 ao enriquecimento.</span>
+  </a>
   <a class="cartao" href="{{ '/dados/' | relative_url }}">
     <span class="cartao-titulo">Os dados</span>
     <span class="cartao-texto">De onde vêm, o que mudou em 20 anos e por que eles são difíceis.</span>
