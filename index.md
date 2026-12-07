@@ -9,7 +9,9 @@ permalink: /
   <p class="hero-texto">Um pipeline de dados sobre os acidentes nas rodovias federais brasileiras: dos
   arquivos abertos da Polícia Rodoviária Federal a um banco espacial com histórico de versões e a
   uma camada analítica em formato aberto, alimentada em lote e por captura de mudanças, e daí a um
-  modelo dimensional testado, orquestrado e consultado num painel.</p>
+  modelo dimensional testado, orquestrado e consultado num painel com mapa. Na entrega final, a
+  plataforma ficou governada (métricas num lugar só, linhagem, LGPD e controle de acesso) e passou a
+  entregar os trechos críticos à PRF de cada estado.</p>
   <p class="hero-pergunta"><strong>Pergunta:</strong> quais trechos de 10 km das rodovias federais
   concentraram mais acidentes com mortos ou feridos graves entre 2007 e 2025, e esses trechos se
   mantêm de um ano para o outro?</p>
@@ -26,7 +28,11 @@ primeiro.
   <div class="numero"><span class="valor">138 MB</span><span class="rotulo">a mesma informação em Delta com Parquet e zstd</span></div>
   <div class="numero"><span class="valor">~1 s</span><span class="rotulo">de uma mudança no banco até a camada analítica</span></div>
   <div class="numero"><span class="valor">7 trechos</span><span class="rotulo">entre os 50 mais graves em todos os anos de 2007 a 2025</span></div>
-  <div class="numero"><span class="valor">79 de 79</span><span class="rotulo">modelos e testes de dados passando no dbt</span></div>
+  <div class="numero"><span class="valor">134 de 134</span><span class="rotulo">modelos e testes de dados passando no dbt</span></div>
+  <div class="numero"><span class="valor">93%</span><span class="rotulo">das pessoas reidentificáveis com 4 informações: a análise de LGPD</span></div>
+  <div class="numero"><span class="valor">135</span><span class="rotulo">trechos críticos entregues à PRF, um CSV por UF</span></div>
+  <div class="numero"><span class="valor">87%</span><span class="rotulo">dos graves dos pontos negros em área urbana, contra 35%</span></div>
+  <div class="numero"><span class="valor">6 ADRs</span><span class="rotulo">decisões comparadas com a opção nula, com medição</span></div>
   <div class="numero"><span class="valor">1 comando</span><span class="rotulo">sobe tudo do zero: <code>docker compose up</code></span></div>
 </div>
 
@@ -38,7 +44,8 @@ primeiro.
   <li><strong>Banco espacial</strong>PostgreSQL + PostGIS, histórico versionado</li>
   <li><strong>Camada analítica</strong>Delta em Parquet, por lote e por CDC</li>
   <li><strong>Modelo analítico</strong>dbt: fato, dimensões e testes</li>
-  <li><strong>Painel</strong>a resposta, orquestrada pelo Dagster</li>
+  <li><strong>Governança</strong>métricas, linhagem, LGPD e acesso</li>
+  <li><strong>Consumo</strong>painel com mapa e CSV para a PRF, pelo Dagster</li>
 </ol>
 
 Os dados da PRF não chegam prontos: vêm de **dois sistemas de registro** com formatos diferentes e
@@ -76,9 +83,25 @@ guarda o histórico em vez de sobrescrever.
     <span class="cartao-titulo">Orquestração e painel</span>
     <span class="cartao-texto">Dagster com retry, backfill e SLA de freshness, e o painel da resposta.</span>
   </a>
+  <a class="cartao" href="{{ '/governanca/' | relative_url }}">
+    <span class="cartao-titulo">Governança</span>
+    <span class="cartao-texto">Métricas num lugar só, catálogo e linhagem, LGPD e controle de acesso.</span>
+  </a>
+  <a class="cartao" href="{{ '/entrega-prf/' | relative_url }}">
+    <span class="cartao-titulo">Entrega à PRF</span>
+    <span class="cartao-texto">O ETL reverso: os trechos críticos em um CSV por UF, e por que CSV.</span>
+  </a>
+  <a class="cartao" href="{{ '/pontos-negros/' | relative_url }}">
+    <span class="cartao-titulo">Por que ali</span>
+    <span class="cartao-texto">Mapa, perfil e relevo: o ponto negro é a travessia urbana do litoral.</span>
+  </a>
   <a class="cartao" href="{{ '/decisoes/' | relative_url }}">
     <span class="cartao-titulo">Decisões</span>
     <span class="cartao-texto">As escolhas de arquitetura, cada uma com a alternativa medida.</span>
+  </a>
+  <a class="cartao" href="{{ '/equipe/' | relative_url }}">
+    <span class="cartao-titulo">Equipe</span>
+    <span class="cartao-texto">Quem fez o quê, da primeira à última entrega.</span>
   </a>
 </div>
 
@@ -98,6 +121,9 @@ guarda o histórico em vez de sobrescrever.
   <li>Dagster</li>
   <li>Streamlit</li>
   <li>APIs do IBGE</li>
+  <li>Geomorfologia do IBGE</li>
+  <li>MetricFlow (camada semântica)</li>
+  <li>Row level security</li>
   <li>Docker Compose</li>
 </ul>
 

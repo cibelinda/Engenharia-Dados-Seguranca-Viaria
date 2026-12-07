@@ -1,6 +1,6 @@
 ---
 title: Decisões
-nav_order: 7
+nav_order: 10
 permalink: /decisoes/
 ---
 
@@ -46,6 +46,13 @@ no [repositório](https://github.com/cibelinda/Engenharia-Dados-Seguranca-Viaria
     anos foram reprocessados. O dbt custa 5,2 s por execução; o Airflow, o dobro da memória.</span>
     <span class="cartao-numero">Escolhido: dbt para transformar, Dagster para orquestrar</span>
   </div>
+  <div class="cartao">
+    <span class="cartao-titulo">Trechos críticos por CSV agendado</span>
+    <span class="cartao-texto">CSV, tabela e API entregam a lista de uma UF em 15 a 20 ms: o desempenho
+    não decide. Com o destino fora do ar, o CSV falha em 18 ms e a PRF continua com a geração anterior;
+    consultando o banco, ela espera 3,2 s e fica sem nada.</span>
+    <span class="cartao-numero">Escolhido: um CSV por UF, todo dia</span>
+  </div>
 </div>
 
 ## A escolha da ingestão em números
@@ -83,3 +90,22 @@ Delta faz.
 
 **Quando revisar:** se a esteira precisar de mais de uma máquina, se o `dbt build` passar de
 alguns minutos, ou se a fonte passar a publicar mais de uma vez por dia.
+
+## Os gatilhos, relidos na entrega final
+
+Cada ADR diz o que, se acontecer, faria a decisão mudar. Em 23/11/2026 os seis foram relidos e
+medidos:
+
+| ADR | Decisão | Gatilho | O que aconteceu |
+|---|---|---|---|
+| 0001 | Origem insert-only, versionada por lote | tamanho, latência, republicações | não disparou (origem com 2,8 GB); a comparação direta das republicações nunca foi medida |
+| 0002 | PostGIS | análise espacial lenta | não: município e relevo entraram com índice GiST |
+| 0003 | Dataset completo | quebra entre 2016 e 2017 | não: 36 do top 50 de 2016 seguem em 2017, contra 35 a 41 nos outros anos |
+| 0004 | Lote em Delta, CDC como trilha | um consumidor que não lê Delta | **disparou**: nenhum consumidor lê o Delta; decisão mantida |
+| 0005 | dbt + Dagster | build lento | não, mas o `dbt build` dobrou em três semanas (~2 min) |
+| 0006 | CSV agendado para a PRF | — | proposto na entrega final |
+
+{: .destaque }
+O gatilho do ADR 0004 disparou ao contrário do previsto: **não faltou formato a um consumidor,
+faltou consumidor**. O dbt transforma dentro do PostgreSQL, e o painel e o ETL reverso leem as
+tabelas de consumo.

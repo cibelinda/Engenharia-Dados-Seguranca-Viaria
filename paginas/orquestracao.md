@@ -29,11 +29,12 @@ flowchart LR
     O --> C["camada_analitica<br/>dbt build"]
     I["base_ibge<br/>APIs do IBGE"] --> C
     C -.-> F(["check: freshness_sla"])
+    C --> E["etl_reverso_trechos_criticos<br/>CSV por UF"]
 ```
 
 | Job | Quando | O quê |
 |---|---|---|
-| `esteira` | todo dia às 03:00 | o grafo inteiro, mais a verificação de freshness |
+| `esteira` | todo dia às 03:00 | o grafo inteiro, até o [ETL reverso](../entrega-prf/), mais a verificação de freshness |
 | `verificar_freshness` | de hora em hora | só a verificação, sem reconstruir nada |
 | `reprocessar_ano` | sob demanda | backfill, particionado por ano (2007–2026) |
 
@@ -88,9 +89,17 @@ Esse último depende da PRF, e não da esteira, por isso fica fora do SLA.
 
 ## O painel
 
-Um painel em Streamlit, em `http://localhost:8501`, que lê só as duas tabelas de consumo.
+Um painel em Streamlit, em `http://localhost:8501`. Ele conecta com o papel `painel_leitor`, que
+só lê as tabelas de consumo ([governança](../governanca/)), e não calcula número nenhum.
 
 <div class="cartoes" markdown="0">
+  <div class="cartao">
+    <span class="cartao-titulo">Mapa dos pontos negros</span>
+    <span class="cartao-texto">A primeira aba, da entrega final: um círculo por trecho, a mancha de
+    densidade dos acidentes graves, os municípios e a ficha de cada trecho, com perfil e relevo
+    (<a href="../pontos-negros/">por que ali</a>).</span>
+    <span class="cartao-numero">lê mapa_*, mart_perfil_* e dim_trecho_relevo</span>
+  </div>
   <div class="cartao">
     <span class="cartao-titulo">Trechos mais graves</span>
     <span class="cartao-texto">Os 20 trechos com mais acidentes graves no ano escolhido, e em quantos

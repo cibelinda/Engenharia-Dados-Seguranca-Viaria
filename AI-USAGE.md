@@ -629,6 +629,21 @@ entradas acima. Se a parte não usou IA, escreva isso no lugar.
   versão). Os 22 slides foram renderizados no Chrome sem cabeça e conferidos um a um.
 - **Quem revisou:** [revisora do PR]
 
+#### 2026-12-07 — Páginas da entrega final no site
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** páginas novas `paginas/governanca.md`, `paginas/entrega-prf.md`,
+  `paginas/pontos-negros.md` e `paginas/apresentacoes.md`; atualizações no `index.md`,
+  `paginas/decisoes.md` (ADR 0006 e revisão dos gatilhos), `paginas/orquestracao.md` (ETL reverso e
+  aba do mapa) e `paginas/equipe.md` (partes da E4).
+- **O que foi pedido:** pôr a entrega final no site, para ele ter o projeto inteiro.
+- **O que foi aproveitado:** o texto das páginas, resumido de `docs/e4/`, do ADR 0006, do índice dos
+  ADRs e do diário.
+- **Como foi verificado:** nenhum número novo; cada um foi copiado dos documentos da E4. O site foi
+  gerado localmente com a gem `github-pages` (a mesma do build do GitHub), sem erro, e as páginas
+  novas foram conferidas no navegador.
+- **Quem revisou:** [revisora do PR]
+
 &nbsp;
 
 ### ETL reverso, ADR 0006 e revisão dos ADRs — Maria Clara
