@@ -616,6 +616,19 @@ entradas acima. Se a parte não usou IA, escreva isso no lugar.
   dos gráficos (coral e roxo) foram conferidas para daltonismo com um validador de paleta.
 - **Quem revisou:** [revisora do PR]
 
+#### 2026-12-07 — Slides da entrega final
+
+- **Ferramenta:** Claude Code (modelo Claude Opus 5.5)
+- **Onde:** `entrega-final/index.html` (22 slides, mesmo visual da apresentação anterior) e o
+  cartão "Apresentação da entrega final" no `index.md`.
+- **O que foi pedido:** um deck com o trabalho no geral e as partes da entrega final, e um roteiro
+  de falas em PDF fora do repositório.
+- **O que foi aproveitado:** os slides inteiros e a divisão das falas pelas partes da E4.
+- **Como foi verificado:** os números vêm de `docs/e4`, do ADR 0006 e do diário, sem medição
+  nova; o número de migrações foi contado em `db/migrations/` (15, e não 30, como saiu na primeira
+  versão). Os 22 slides foram renderizados no Chrome sem cabeça e conferidos um a um.
+- **Quem revisou:** [revisora do PR]
+
 &nbsp;
 
 ### ETL reverso, ADR 0006 e revisão dos ADRs — Maria Clara
