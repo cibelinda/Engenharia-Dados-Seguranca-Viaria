@@ -67,3 +67,17 @@ Percentual dos acidentes graves **do BAT (2017 em diante)** em trecho de declive
 (2007–2016) só registrava Reta, Curva e Cruzamento, então os anos dele ficam fora da conta. Só
 conta `Declive`; `Aclive` é outro valor. NULL quando o trecho não tem acidente grave no BAT.
 {% enddocs %}
+
+{% docs coluna_no_top_20_municipio %}
+O município ficou entre os 20 com mais acidentes graves do ano (`posicao_graves <= 20`). `false`
+quando `posicao_graves` é NULL. São 20, e não 50 como nos trechos, porque há bem menos municípios
+com acidente grave (cerca de 1.700) do que trechos (cerca de 4.400). Regra na macro
+`metrica_no_top_20_municipio` (`dbt/macros/metricas.sql`).
+{% enddocs %}
+
+{% docs coluna_ordem_lista %}
+Posição na lista do painel, de 1 a 20, sem empate: pelos acidentes graves do ano, do maior para o
+menor; empate fica em ordem de chave (trecho) ou de nome (município). É diferente da `posicao` (e
+da `posicao_graves`), que é `rank()` e repete a posição no empate. Tamanho da lista na macro
+`metrica_lista_n`.
+{% enddocs %}

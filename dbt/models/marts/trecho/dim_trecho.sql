@@ -16,6 +16,10 @@
 --                O trecho fica no ranking, mas quase nunca sobe nele.
 --   geom_centro: o centro dos acidentes do trecho com coordenada confiável (BAT, sem o ponto
 --                padrão). NULL no trecho que só tem acidente do BR-Brasil ou ponto padrão.
+--   municipio_principal: o município (IBGE) onde aconteceu a maior parte dos acidentes do
+--                trecho, pela mesma ligação acidente -> município da mart_risco_municipio_ano
+--                (int_ocorrencia_municipio). Empate fica com o menor código. Um trecho de 10 km
+--                pode cortar dois ou três municípios: é o principal, e não o único.
 {{ config(indexes=[{'columns': ['chave_trecho'], 'unique': True}]) }}
 
 with trecho as (
@@ -33,6 +37,15 @@ with trecho as (
     group by chave_trecho
 ),
 
+municipio_do_trecho as (
+    select distinct on (f.chave_trecho) f.chave_trecho, l.cod_municipio
+    from {{ ref('fct_ocorrencia') }} f
+    join {{ ref('int_ocorrencia_municipio') }} l using (id_lote, id)
+    where f.chave_trecho is not null and l.cod_municipio is not null
+    group by f.chave_trecho, l.cod_municipio
+    order by f.chave_trecho, count(*) desc, l.cod_municipio
+),
+
 com_anterior as (
     select
         *,
@@ -43,14 +56,18 @@ com_anterior as (
 )
 
 select
-    chave_trecho,
-    br,
-    uf::text as uf,
-    km_inicio,
-    km_inicio + 10 as km_fim,
-    'BR-' || lpad(br::text, 3, '0') || '/' || uf || ' km ' || km_inicio || '–' || (km_inicio + 10) as rotulo,
-    primeiro_ano,
-    ultimo_ano,
-    (acidentes <= 5 and km_inicio - km_anterior_cheio > 100) is true as km_isolado,
-    geom_centro::geometry(Point, 4674) as geom_centro
-from com_anterior
+    c.chave_trecho,
+    c.br,
+    c.uf::text as uf,
+    c.km_inicio,
+    c.km_inicio + 10 as km_fim,
+    'BR-' || lpad(c.br::text, 3, '0') || '/' || c.uf || ' km ' || c.km_inicio || '–' || (c.km_inicio + 10) as rotulo,
+    c.primeiro_ano,
+    c.ultimo_ano,
+    (c.acidentes <= 5 and c.km_inicio - c.km_anterior_cheio > 100) is true as km_isolado,
+    c.geom_centro::geometry(Point, 4674) as geom_centro,
+    m.cod_municipio as cod_municipio_principal,
+    d.nome as municipio_principal
+from com_anterior c
+left join municipio_do_trecho m on m.chave_trecho = c.chave_trecho
+left join {{ ref('dim_municipio') }} d on d.cod_municipio = m.cod_municipio and d.atual

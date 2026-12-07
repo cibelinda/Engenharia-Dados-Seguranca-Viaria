@@ -91,6 +91,15 @@ models:
         description: "Nome do trecho para exibir (ex.: BR-101/SC km 200–210)."
       - name: km_isolado
         description: "Até 5 acidentes em 20 anos e mais de 100 km depois do último trecho com mais de 5 acidentes da mesma BR e UF: km digitado errado."
+      - name: cod_municipio_principal
+        description: "Código IBGE do município onde aconteceu a maior parte dos acidentes do trecho (int_ocorrencia_municipio). NULL se nenhum acidente do trecho achou município."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_municipio')
+                field: cod_municipio
+      - name: municipio_principal
+        description: "Nome atual (IBGE) do município principal do trecho. Usada no painel, antes do rótulo do trecho."
 
   - name: dim_tempo
     description: >
@@ -346,3 +355,103 @@ models:
       - name: graves_demais_trechos
         description: "Acidentes graves dos demais trechos com a informação do atributo (o denominador)."
         data_type: integer
+
+  - name: mart_lista_trecho_ano
+    description: >
+      Os 20 trechos com mais acidentes graves de cada ano, na ordem da lista do painel (aba
+      "Trechos mais graves"), com o município principal, os anos no top 50 e se o trecho já
+      estava no top 50 no ano anterior. Uma linha por ano e posição na lista.
+    config:
+      persist_docs: {relation: true, columns: true}
+    columns:
+      - name: ano
+        description: "Ano dos acidentes."
+        data_tests: [not_null]
+      - name: ordem
+        description: "{{ doc('coluna_ordem_lista') }}"
+        data_tests: [not_null]
+      - name: chave_trecho
+        description: "Trecho (dim_trecho)."
+        data_tests: [not_null]
+      - name: rotulo
+        description: "Nome do trecho (ex.: BR-101/SC km 200–210)."
+      - name: municipio_principal
+        description: "Município principal do trecho (dim_trecho)."
+      - name: graves
+        description: "{{ doc('metrica_graves') }}"
+      - name: mortos
+        description: "Mortos nos acidentes do trecho no ano."
+      - name: anos_no_top_50
+        description: "{{ doc('metrica_anos_no_top_50') }}"
+      - name: no_top_50_ano_anterior
+        description: "O trecho estava no top 50 no ano anterior (coluna no_top_50 da mart_risco_trecho_ano). NULL no primeiro ano da série."
+
+  - name: mart_causa_ano
+    description: >
+      Por que acontecem os acidentes graves no país. Uma linha por ano e causa harmonizada
+      (dim_causa), com o peso da causa (pct_graves) e do grupo dela (pct_grupo) no ano. Lida
+      pelo painel. Cuidado: a PRF deixou de usar 'Falta de atenção à condução' em 2020.
+    config:
+      persist_docs: {relation: true, columns: true}
+    columns:
+      - name: ano
+        description: "Ano dos acidentes."
+        data_tests: [not_null]
+      - name: grupo
+        description: "Grupo da causa (Condutor, Via, Veículo, Ambiente, Pedestre, Outras); 'Sem causa' quando a PRF não registrou."
+        data_tests: [not_null]
+      - name: causa
+        description: "Causa harmonizada (dim_causa); 'Sem causa' quando a PRF não registrou."
+        data_tests: [not_null]
+      - name: graves
+        description: "Acidentes graves do ano com esta causa. {{ doc('metrica_graves') }}"
+      - name: mortos
+        description: "Mortos nesses acidentes."
+      - name: pct_graves
+        description: "Percentual dos acidentes graves do ano que têm esta causa (uma casa)."
+      - name: pct_grupo
+        description: "Percentual dos acidentes graves do ano cuja causa é do mesmo grupo (uma casa). Repete em todas as causas do grupo."
+
+  - name: mart_causa_trecho_ano
+    description: >
+      Por que acontecem os acidentes graves de cada trecho, ano a ano. Uma linha por trecho, ano
+      e causa harmonizada (dim_causa). Lida pelo painel (ficha do trecho).
+    config:
+      persist_docs: {relation: true, columns: true}
+    columns:
+      - name: chave_trecho
+        description: "Trecho (dim_trecho)."
+        data_tests: [not_null]
+      - name: ano
+        description: "Ano dos acidentes."
+        data_tests: [not_null]
+      - name: grupo
+        description: "Grupo da causa; 'Sem causa' quando a PRF não registrou."
+      - name: causa
+        description: "Causa harmonizada (dim_causa); 'Sem causa' quando a PRF não registrou."
+        data_tests: [not_null]
+      - name: graves
+        description: "Acidentes graves do trecho no ano com esta causa. {{ doc('metrica_graves') }}"
+      - name: mortos
+        description: "Mortos nesses acidentes."
+
+  - name: mart_causa_trecho
+    description: >
+      Por que acontecem os acidentes graves de cada trecho, somando todos os anos (inclusive o
+      corrente). Uma linha por trecho e causa. Lida pelo painel (ficha do trecho, "Em todos os
+      anos").
+    config:
+      persist_docs: {relation: true, columns: true}
+    columns:
+      - name: chave_trecho
+        description: "Trecho (dim_trecho)."
+        data_tests: [not_null]
+      - name: grupo
+        description: "Grupo da causa; 'Sem causa' quando a PRF não registrou."
+      - name: causa
+        description: "Causa harmonizada (dim_causa); 'Sem causa' quando a PRF não registrou."
+        data_tests: [not_null]
+      - name: graves
+        description: "Acidentes graves do trecho com esta causa, em todos os anos."
+      - name: mortos
+        description: "Mortos nesses acidentes."

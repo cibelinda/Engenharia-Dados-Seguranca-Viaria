@@ -58,3 +58,25 @@
 {% macro metrica_perfil_min_graves() -%}
     10
 {%- endmacro %}
+
+
+{#- Tamanho das listas do painel ("os 20 trechos mais graves", "os 20 municípios com mais
+    graves") e do top de municípios. São 20, e não 50 como o top de trechos, porque há bem menos
+    municípios com acidente grave (cerca de 1.700) do que trechos (cerca de 4.400). -#}
+{% macro metrica_lista_n() -%}
+    20
+{%- endmacro %}
+
+
+{#- O município ficou entre os 20 com mais acidentes graves do ano: posicao_graves (rank pelos
+    graves no ano, na mart_risco_municipio_ano) até 20. Devolve boolean. -#}
+{% macro metrica_no_top_20_municipio(posicao='posicao_graves') -%}
+    coalesce({{ posicao }} <= {{ metrica_lista_n() }}, false)
+{%- endmacro %}
+
+
+{#- Uma causa "pesa mais" num grupo quando o percentual dela no grupo é ao menos 1,5 vez o
+    percentual no resto do país. Devolve boolean. -#}
+{% macro metrica_causa_pesa_mais(razao='razao') -%}
+    coalesce({{ razao }} >= 1.5, false)
+{%- endmacro %}

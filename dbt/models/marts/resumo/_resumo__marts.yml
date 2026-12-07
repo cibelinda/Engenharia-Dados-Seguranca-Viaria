@@ -1,0 +1,43 @@
+# Resumo do ano para o topo das abas do painel. Descrições do catálogo também vão para o banco como
+# COMMENT (persist_docs).
+version: 2
+
+models:
+  - name: mart_resumo_ano
+    description: >
+      O ano em poucas palavras: os números do topo das abas "Trechos mais graves" e "Municípios
+      mais perigosos" do painel. Uma linha por ano.
+    config:
+      persist_docs: {relation: true, columns: true}
+    columns:
+      - name: ano
+        description: "Ano dos acidentes."
+        data_tests: [unique, not_null]
+      - name: ano_completo
+        description: "false no ano corrente (parcial)."
+      - name: trechos_com_grave
+        description: "Trechos de 10 km com ao menos um acidente grave no ano."
+      - name: graves_trechos
+        description: "Acidentes graves do ano nos trechos (soma da mart_risco_trecho_ano)."
+      - name: trechos_na_lista
+        description: "Trechos na lista do painel (mart_lista_trecho_ano): 20, ou menos se o ano tiver menos trechos com grave."
+      - name: graves_lista_trechos
+        description: "Acidentes graves somados dos trechos da lista."
+      - name: pct_trechos_lista
+        description: "Os trechos da lista, em percentual dos trechos com acidente grave (uma casa)."
+      - name: pct_graves_lista_trechos
+        description: "Os acidentes graves dos trechos da lista, em percentual dos graves do ano (uma casa)."
+      - name: lista_trechos_no_top_50_ano_anterior
+        description: "Quantos trechos da lista já estavam no top 50 no ano anterior. NULL no primeiro ano."
+      - name: municipios_com_grave
+        description: "Municípios com ao menos um acidente grave no ano."
+      - name: graves_municipios
+        description: "Acidentes graves do ano ligados a município (soma da mart_risco_municipio_ano)."
+      - name: municipios_na_lista
+        description: "Municípios na lista do painel (mart_lista_municipio_ano)."
+      - name: graves_lista_municipios
+        description: "Acidentes graves somados dos municípios da lista."
+      - name: pct_graves_lista_municipios
+        description: "Os acidentes graves dos municípios da lista, em percentual dos graves do ano ligados a município (uma casa)."
+      - name: lista_municipios_no_top_20_ano_anterior
+        description: "Quantos municípios da lista já estavam no top 20 no ano anterior. NULL no primeiro ano."

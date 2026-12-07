@@ -46,7 +46,8 @@ select
     case when c.graves >= 10 then
         rank() over (partition by c.ano, (c.graves >= 10)
                      order by c.graves * 1.0 / nullif(c.populacao, 0) desc)
-    end as posicao_taxa
+    end as posicao_taxa,
+    {{ metrica_no_top_20_municipio('rank() over (partition by c.ano order by c.graves desc)') }} as no_top_20
 from com_populacao c
 left join {{ ref('dim_municipio') }} d
   on d.cod_municipio = c.cod_municipio and d.atual

@@ -24,6 +24,25 @@ nenhum teste falhar, e o ETL reverso (#54) teria de copiar a conta do painel.
 | `graves_por_100_mil` | Acidentes graves do município no ano por 100 mil habitantes | `round(graves * 100000 / populacao, 2)` | `mart_risco_municipio_ano.graves_por_100_mil` |
 | `anos_no_top_50` | Em quantos anos o trecho ficou entre os 50 com mais graves do ano | `count(ano) where posicao <= 50`, por trecho | `mart_risco_trecho_ano.no_top_50`, `mart_persistencia_trecho.anos_no_top_50` |
 
+### Regras das listas e das causas do painel
+
+O painel também mostra listas e percentuais (os 20 piores do ano, quanto eles concentram, se
+repetem o ano anterior, o peso de cada causa). Pelo contrato, nenhum desses números é calculado
+no painel: as regras estão nas macros e as contas, nas tabelas abaixo.
+
+| Regra | O que é | Macro | Onde aparece |
+|---|---|---|---|
+| Lista do painel | Os 20 trechos (ou municípios) com mais graves do ano, sem empate: desempata pela chave (ou pelo nome) | `metrica_lista_n` | `mart_lista_trecho_ano`, `mart_lista_municipio_ano` |
+| Top 20 de municípios | O município ficou entre os 20 com mais graves do ano: `posicao_graves <= 20`. São 20, e não 50, porque há cerca de 1.700 municípios com grave, contra 4.400 trechos | `metrica_no_top_20_municipio` | `mart_risco_municipio_ano.no_top_20` |
+| Causa que pesa mais | A causa pesa ao menos 1,5 vez mais nos 20 municípios do que no resto: `pct_lista / pct_demais >= 1.5` | `metrica_causa_pesa_mais` | `mart_causa_lista_municipio_ano.pesa_mais` |
+
+O resumo do topo das abas está na `mart_resumo_ano`, e as causas, na `mart_causa_ano` (país),
+`mart_causa_trecho_ano` e `mart_causa_trecho` (trecho), `mart_causa_municipio_ano` (município) e
+`mart_causa_lista_municipio_ano` (os 20 municípios contra o resto). O município de cada trecho é
+a coluna `municipio_principal` da `dim_trecho`. Os testes `painel_listas_batem`,
+`painel_causas_e_resumo_batem` e `painel_tabelas_sem_repeticao` conferem esses números contra as
+tabelas de origem.
+
 As definições **mudaram de lugar, e não de valor** (regra do contrato): "grave" continua sendo
 morto ou ferido grave, e não a `classificacao_acidente` da PRF; trecho continua BR + UF + faixa de
 10 km; o top 50 é `posicao <= 50` na `mart_risco_trecho_ano`, ano a ano.

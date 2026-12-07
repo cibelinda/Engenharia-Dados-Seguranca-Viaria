@@ -66,3 +66,95 @@ models:
         description: "Posição do município no ano pelo número absoluto de graves (rank)."
       - name: posicao_taxa
         description: "Posição no ano pela taxa por 100 mil. Só para municípios com 10 ou mais graves no ano; NULL abaixo disso."
+      - name: no_top_20
+        description: "{{ doc('coluna_no_top_20_municipio') }}"
+        data_tests: [not_null]
+
+  - name: mart_causa_municipio_ano
+    description: >
+      Por que acontecem os acidentes graves de cada município. Uma linha por município, ano e
+      causa harmonizada (dim_causa). Lida pelo painel (ficha do município, ao clicar no mapa).
+      O acidente é ligado ao município como em mart_risco_municipio_ano. Cuidado: a PRF deixou
+      de usar 'Falta de atenção à condução' em 2020.
+    config:
+      persist_docs: {relation: true, columns: true}
+    columns:
+      - name: cod_municipio
+        description: "Código IBGE do município."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_municipio')
+                field: cod_municipio
+      - name: ano
+        description: "Ano dos acidentes."
+        data_tests: [not_null]
+      - name: grupo
+        description: "Grupo da causa (Condutor, Via, Veículo, Ambiente, Pedestre, Outras); 'Sem causa' quando a PRF não registrou."
+        data_tests: [not_null]
+      - name: causa
+        description: "Causa harmonizada (dim_causa); 'Sem causa' quando a PRF não registrou."
+        data_tests: [not_null]
+      - name: graves
+        description: "Acidentes graves do município no ano com esta causa. {{ doc('metrica_graves') }}"
+        data_tests: [not_null]
+      - name: mortos
+        description: "Mortos somados nesses acidentes."
+
+  - name: mart_lista_municipio_ano
+    description: >
+      Os 20 municípios com mais acidentes graves de cada ano, na ordem da lista do painel (aba
+      "Municípios mais perigosos"), e se o município já estava no top 20 no ano anterior. Uma
+      linha por ano e posição na lista.
+    config:
+      persist_docs: {relation: true, columns: true}
+    columns:
+      - name: ano
+        description: "Ano dos acidentes."
+        data_tests: [not_null]
+      - name: ordem
+        description: "{{ doc('coluna_ordem_lista') }}"
+        data_tests: [not_null]
+      - name: cod_municipio
+        description: "Código IBGE do município."
+        data_tests: [not_null]
+      - name: nome
+        description: "Nome atual do município."
+      - name: uf
+        description: "UF atual do município."
+      - name: graves
+        description: "{{ doc('metrica_graves') }}"
+      - name: mortos
+        description: "Mortos nos acidentes do município no ano."
+      - name: populacao
+        description: "População do município (IBGE) no ano, ou no ano mais próximo."
+      - name: no_top_20_ano_anterior
+        description: "O município estava no top 20 no ano anterior (coluna no_top_20 da mart_risco_municipio_ano). NULL no primeiro ano da série."
+
+  - name: mart_causa_lista_municipio_ano
+    description: >
+      As causas mudam nos municípios com mais acidentes graves? Uma linha por ano e causa: o peso
+      da causa nos 20 municípios da lista do painel (mart_lista_municipio_ano) contra o peso nos
+      demais municípios. Lida pelo painel.
+    config:
+      persist_docs: {relation: true, columns: true}
+    columns:
+      - name: ano
+        description: "Ano dos acidentes."
+        data_tests: [not_null]
+      - name: causa
+        description: "Causa harmonizada (dim_causa); 'Sem causa' quando a PRF não registrou."
+        data_tests: [not_null]
+      - name: graves_lista
+        description: "Acidentes graves com esta causa nos 20 municípios da lista do ano."
+      - name: graves_demais
+        description: "Acidentes graves com esta causa nos demais municípios."
+      - name: pct_lista
+        description: "Percentual dos acidentes graves dos 20 municípios que têm esta causa (uma casa)."
+      - name: pct_demais
+        description: "Percentual dos acidentes graves dos demais municípios que têm esta causa (uma casa)."
+      - name: razao
+        description: "pct_lista / pct_demais, calculada antes do arredondamento (duas casas). NULL quando a causa não aparece nos demais."
+      - name: pesa_mais
+        description: "A causa pesa ao menos 1,5 vez mais nos 20 municípios do que no resto (macro metrica_causa_pesa_mais)."
