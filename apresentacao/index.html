@@ -122,7 +122,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
 <div id="palco">
 
 <!-- 1 · CAPA -->
-<section class="slide capa" data-cap="Abertura" data-fala="ana">
+<section class="slide capa" data-cap="Abertura" data-fala="maria">
   <div class="corpo" style="gap:28px">
     <p style="font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--roxo-claro);font-weight:700">Banco de Dados 2 · FCTE/UnB · 2026/2</p>
     <h1><span class="ponto"></span>BlackSpot</h1>
@@ -132,7 +132,296 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 2 · EQUIPE -->
+<!-- 2 · PROBLEMA -->
+<section class="slide" data-cap="Abertura" data-fala="maria">
+  <div class="corpo">
+    <p style="font-size:18px;color:var(--roxo-claro);font-weight:700;letter-spacing:.06em;text-transform:uppercase">O problema</p>
+    <h2><em>Black spot</em>, ponto negro: o trecho onde os acidentes se concentram</h2>
+    <p class="lead">Encontrá-lo separa o problema da via do acidente isolado, e diz onde intervir primeiro.</p>
+    <div class="cartao" style="border-color:var(--roxo);padding:28px 32px;margin-top:10px">
+      <p style="font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--roxo-claro);font-weight:700;margin-bottom:8px">Pergunta de gestão</p>
+      <p style="font-size:28px;line-height:1.35;color:var(--texto)">Quais <strong>trechos de 10 km</strong> das rodovias federais concentraram mais acidentes com <strong>mortos ou feridos graves</strong> entre 2007 e 2025, e esses trechos <span style="color:var(--coral)">se mantêm de um ano para o outro</span>?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · RESPOSTA -->
+<section class="slide" data-cap="<b>E3</b> · A resposta" data-fala="maria">
+  <div class="corpo">
+    <h2>A resposta: <em>7 trechos</em> estiveram entre os 50 piores em todos os 19 anos</h2>
+    <div class="cols" style="grid-template-columns:1.25fr 1fr;align-items:start">
+      <div class="mapa-trechos">
+        <div class="trecho"><i></i>BR-101/SC km 200–210<small>pior de 2025</small></div>
+        <div class="trecho"><i></i>BR-101/SC km 210–220</div>
+        <div class="trecho"><i></i>BR-101/ES km 260–270</div>
+        <div class="trecho"><i></i>BR-316/PI km 0–10</div>
+        <div class="trecho"><i></i>BR-381/MG km 480–490</div>
+        <div class="trecho"><i></i>BR-040/MG km 520–530</div>
+        <div class="trecho"><i></i>BR-277/PR km 0–10</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="cartao num"><span class="v coral">125</span><span class="r">acidentes graves no pior trecho de 2025, BR-101/SC km 200–210</span></div>
+        <div class="cartao num"><span class="v">135</span><span class="r">trechos estiveram alguma vez entre os 50 piores de um ano, de 2007 a 2025 (os anos completos)</span></div>
+        <p style="font-size:16px">A posição é <strong>relativa ao ano</strong>: o BR-Brasil registrava o dobro de acidentes do BAT.</p>
+      </div>
+    </div>
+    <p style="font-size:18px">Sim, <strong>os pontos negros se mantêm</strong>: não são o acaso de um ano. O painel (Streamlit) mostra o ranking de trechos e de municípios.</p>
+  </div>
+</section>
+
+<!-- 4 · DECISÃO -->
+<section class="slide" data-cap="<b>E4</b> · Para quem decide" data-fala="maria">
+  <div class="corpo">
+    <h2>O que a plataforma permite decidir que <em>antes não se decidia</em></h2>
+    <div class="cols" style="align-items:stretch">
+      <div class="cartao"><p style="font-size:14px;color:var(--fraco);font-weight:700;letter-spacing:.06em;text-transform:uppercase">Antes</p><h3 style="font-size:24px;margin:6px 0 10px">Um ano de cada vez</h3><p>A PRF publica os acidentes ano a ano, em dois formatos, e regrava arquivos sem avisar. Cada ano é olhado sozinho, e o trecho ruim num ano pode ser só azar.</p></div>
+      <div class="cartao" style="border-color:var(--roxo)"><p style="font-size:14px;color:var(--roxo-claro);font-weight:700;letter-spacing:.06em;text-transform:uppercase">Agora</p><h3 style="font-size:24px;margin:6px 0 10px">Os trechos que se repetem</h3><p>A superintendência de cada UF recebe <strong>todo dia</strong> a lista dos seus trechos críticos, com causa e perfil, e escolhe onde pôr viatura e fiscalização, e o que pedir de obra ao DNIT.</p></div>
+    </div>
+    <div class="cols" style="align-items:center">
+      <div class="cartao"><p><strong>Exemplo, MG:</strong> BR-381 km 480–490, em Betim, entre os 50 piores do país nos 19 anos. Não é acaso: é o primeiro da fila.</p></div>
+      <div class="cartao num"><span class="v coral">135</span><span class="r">trechos críticos em 21 UFs, priorizados pela persistência</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · DO ARQUIVO AO CONSUMO -->
+<section class="slide" data-cap="<b>E1 a E3</b> · O caminho do dado" data-fala="cibelly">
+  <div class="corpo">
+    <h2>Do arquivo da PRF à tela, com um comando</h2>
+    <div class="fluxo">
+      <div class="passo"><b>Aquisição</b><span>50 arquivos de 2007 a 2026, cada um com SHA-256</span></div>
+      <div class="passo"><b>Carga</b><span>2 formatos, um lote por ano, nada sobrescrito</span></div>
+      <div class="passo"><b>Banco espacial</b><span>PostgreSQL + PostGIS, IBGE para o município</span></div>
+      <div class="passo"><b>Modelo</b><span>dbt testado e orquestrado no Dagster</span></div>
+      <div class="passo aceso"><b>Consumo</b><span>painel, mapa e CSV para a PRF</span></div>
+    </div>
+    <div class="cols4">
+      <div class="cartao num"><span class="v">50</span><span class="r">arquivos públicos da PRF</span></div>
+      <div class="cartao num"><span class="v">2,2 mi</span><span class="r">acidentes, 5 mi de pessoas</span></div>
+      <div class="cartao num"><span class="v">~13 min</span><span class="r">para subir tudo do zero</span></div>
+      <div class="cartao num"><span class="v roxo">1</span><span class="r">comando: <code>docker compose up</code></span></div>
+    </div>
+    <div class="surpresa"><b>Surpresa</b><p><strong>A PRF regrava arquivos no mesmo ID e com o mesmo nome</strong>, inclusive anos fechados. Por isso o projeto guarda o histórico em vez de sobrescrever (ADR 0001).</p></div>
+  </div>
+</section>
+
+<!-- 6 · MÉTRICAS -->
+<section class="slide" data-cap="<b>E4</b> · Métricas e linhagem" data-fala="cibelly">
+  <div class="corpo">
+    <h2>Cada métrica definida num lugar só</h2>
+    <p class="lead">Até a E3, "grave" estava escrito em dois modelos, e o painel fazia o próprio <code>rank()</code>. Mudar a regra num lugar faria os números deixarem de bater, sem nenhum teste falhar.</p>
+    <div class="cols3">
+      <div class="cartao"><h3><code>graves</code></h3><p>mortos &gt; 0 ou feridos graves &gt; 0</p></div>
+      <div class="cartao"><h3><code>graves_por_100_mil</code></h3><p>graves do município ÷ população</p></div>
+      <div class="cartao"><h3><code>anos_no_top_50</code></h3><p>em quantos anos o trecho ficou no top 50</p></div>
+    </div>
+    <div class="fluxo">
+      <div class="passo"><b>Regra</b><span>macro SQL no dbt</span></div>
+      <div class="passo"><b>Descrição</b><span>bloco <code>doc()</code> único</span></div>
+      <div class="passo"><b>Agregação</b><span>camada semântica (MetricFlow)</span></div>
+      <div class="passo aceso"><b>Linhagem</b><span>PRF e IBGE até o painel e o ETL, no <code>dbt docs</code></span></div>
+    </div>
+    <div class="decisao"><b>E o painel?</b><p>Só lê. As listas dos 20 piores, o resumo do ano e as causas também viraram tabelas do dbt, com testes que conferem cada número contra a origem: <code>mart_lista_trecho_ano</code>, <code>mart_resumo_ano</code>, <code>mart_causa_ano</code>.</p></div>
+  </div>
+</section>
+
+<!-- 7 · LINHAGEM -->
+<section class="slide" data-cap="<b>E4</b> · Catálogo e linhagem" data-fala="cibelly">
+  <div class="corpo">
+    <h2>Um número do painel, seguido até a <em>PRF</em></h2>
+    <p class="lead">"Anos entre os 50 mais graves = <strong>20</strong>", na ficha do BR-101/SC km 200–210.</p>
+    <div class="fluxo">
+      <div class="passo aceso"><b>Painel</b><span>ficha do trecho</span></div>
+      <div class="passo"><b style="font-size:15px">mart_persistencia_trecho</b><span><code>anos_no_top_50</code></span></div>
+      <div class="passo"><b style="font-size:15px">mart_risco_trecho_ano</b><span><code>no_top_50</code>, macro <code>metrica_no_top_50</code></span></div>
+      <div class="passo"><b style="font-size:15px">fct_ocorrencia</b><span><code>grave</code>, macro <code>metrica_grave</code></span></div>
+      <div class="passo"><b>Origem vigente</b><span>o lote e o SHA-256 que carregou</span></div>
+      <div class="passo"><b>PRF</b><span>arquivo <code>datatran</code> público</span></div>
+    </div>
+    <div class="cols" style="align-items:start">
+      <div class="cartao"><h3>Catálogo</h3><p>No <code>dbt docs</code>, cada fonte, modelo e coluna que o painel lê tem descrição. O mesmo texto vai para o banco como <code>COMMENT</code>.</p></div>
+      <div class="cartao"><h3>Linhagem</h3><p>O grafo vai da PRF e do IBGE até os dois consumidores, o painel e o ETL reverso, declarados como <em>exposures</em>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · PAINEL -->
+<section class="slide" data-cap="<b>E4</b> · Consumo · Painel" data-fala="ana">
+  <div class="corpo">
+    <h2>O painel responde <em>onde</em>, se <em>se repete</em> e <em>por quê</em></h2>
+    <div class="cols3">
+      <div class="cartao"><h3>Mapa</h3><p>Passe o mouse: o nome do trecho. Clique: a ficha abre embaixo, com os graves ano a ano e as principais causas.</p></div>
+      <div class="cartao"><h3>Trechos mais graves</h3><p>O resumo do ano, os 20 piores com o município e uma grade ano a ano que mostra quem se repete.</p></div>
+      <div class="cartao"><h3>Municípios</h3><p>Número absoluto contra graves por 100 mil habitantes, e as causas que pesam mais nas 20 cidades.</p></div>
+    </div>
+    <div class="cols4">
+      <div class="cartao num"><span class="v coral">0,5%</span><span class="r">dos trechos com grave reúnem 6,6% dos graves de 2025</span></div>
+      <div class="cartao num"><span class="v">19 de 20</span><span class="r">piores de 2025 já estavam no top 50 em 2024</span></div>
+      <div class="cartao num"><span class="v">15 de 20</span><span class="r">municípios com mais graves repetem 2024</span></div>
+      <div class="cartao num"><span class="v roxo">3,7×</span><span class="r">o peso de "moto entre as faixas" nas 20 cidades</span></div>
+    </div>
+    <div class="decisao"><b>Decisão</b><p>O painel não calcula número: lê tabelas prontas do dbt com o papel <code>painel_leitor</code>, que só enxerga as tabelas de consumo.</p></div>
+  </div>
+</section>
+
+<!-- 9 · LGPD -->
+<section class="slide" data-cap="<b>E4</b> · LGPD" data-fala="ana">
+  <div class="corpo">
+    <h2>Sem nome nem CPF, mas <em>93%</em> das pessoas são reidentificáveis</h2>
+    <div class="cols" style="align-items:start">
+      <div>
+        <p style="font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--fraco);margin-bottom:10px">Pessoas únicas na combinação (4,4 mi pessoas)</p>
+        <div class="barras">
+          <div class="barra" style="grid-template-columns:260px 1fr"><span class="rot">dia + município + sexo + idade</span><div class="trilho"><div class="b coral" style="width:76%" title="93,1%"><span>93,1%</span></div></div></div>
+          <div class="barra" style="grid-template-columns:260px 1fr"><span class="rot">mês + município + sexo + faixa</span><div class="trilho"><div class="b roxo" style="width:14.5%" title="17,8%"><span>17,8%</span></div></div></div>
+          <div class="barra" style="grid-template-columns:260px 1fr"><span class="rot">ano + município + sexo + faixa</span><div class="trilho"><div class="b roxo" style="width:1.9%" title="2,3%"><span>2,3%</span></div></div></div>
+          <div class="barra" style="grid-template-columns:260px 1fr"><span class="rot">ano + UF + sexo + faixa</span><div class="trilho"><div class="b roxo" style="width:0%" title="0,0%"><span>0,0%</span></div></div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="cartao"><p>A notícia de um acidente ("homem de 34 anos morre na BR-101 em Palhoça") traz exatamente essas quatro informações. Junto com a base, revela o <strong>estado físico</strong>: dado de saúde, <strong>sensível</strong>.</p></div>
+        <div class="decisao"><b>Decisão</b><p>Generalizar resolve. As tabelas de consumo só têm contagens, e o mapa não tem data, hora nem pessoa.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · LGPD BASE LEGAL -->
+<section class="slide" data-cap="<b>E4</b> · LGPD" data-fala="ana">
+  <div class="corpo">
+    <h2>Base legal, retenção e descarte</h2>
+    <table style="font-size:17px">
+      <tr><th>Tratamento</th><th>Base legal</th></tr>
+      <tr><td><strong>Idade, sexo, nacionalidade, naturalidade</strong></td><td>Art. 7º, IV: estudo por órgão de pesquisa (a UnB)</td></tr>
+      <tr><td><strong>Estado físico</strong> (dado de saúde, sensível)</td><td>Art. 11, II, c: estudo por órgão de pesquisa, anonimizando sempre que possível</td></tr>
+      <tr><td><strong>Dado que a PRF tornou público</strong></td><td>Art. 7º, § 3º: mesma finalidade da publicação, a segurança viária</td></tr>
+    </table>
+    <div class="cols" style="align-items:start">
+      <div class="decisao"><b>Retenção e descarte</b><p>O dado pessoal fica <strong>até esta defesa</strong>. Depois, a finalidade acaba e ele é apagado com <code>docker compose down -v</code> (art. 15, I, e art. 16). Código e tabelas de consumo, sem dado pessoal, continuam.</p></div>
+      <div class="surpresa"><b>Pendência assumida</b><p>O tópico do CDC guarda a <code>pessoa</code> com <strong>retenção infinita</strong>. Como o consumidor grava no Delta em ~1 s, a recomendação é limitar a 7 dias.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · ACESSO -->
+<section class="slide" data-cap="<b>E4</b> · Controle de acesso" data-fala="ana">
+  <div class="corpo">
+    <h2>Privilégio mínimo: o mesmo <code style="font-size:.8em">SELECT</code>, três respostas</h2>
+    <table>
+      <tr><th>Usuário</th><th>Vê</th><th>UFs</th><th>Ocorrências</th></tr>
+      <tr><td><strong>blackspot</strong></td><td>tudo (carga, dbt, orquestração)</td><td>27</td><td><strong>2.256.084</strong></td></tr>
+      <tr><td><strong>analista_df</strong></td><td>a própria UF, pessoa sem dado pessoal</td><td>1</td><td><strong>22.647</strong></td></tr>
+      <tr><td><strong>analista_sc</strong></td><td>a própria UF, pessoa sem dado pessoal</td><td>1</td><td><strong>248.563</strong></td></tr>
+      <tr><td><strong>painel_leitor</strong></td><td>só <code>analitico_marts</code></td><td>—</td><td>—</td></tr>
+    </table>
+    <div class="cols">
+      <div class="cartao"><h3>Recorte de linha</h3><p><em>Row level security</em> na <code>ocorrencia</code>; a UF do analista fica numa tabela que ele não lê.</p></div>
+      <div class="cartao"><h3>Recorte de coluna</h3><p>Da <code>pessoa</code>, sem idade, sexo, nacionalidade e naturalidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · ETL REVERSO -->
+<section class="slide" data-cap="<b>E4</b> · ETL reverso · ADR 0006" data-fala="maria">
+  <div class="corpo">
+    <h2>Devolver o dado a quem decide: a PRF de cada UF</h2>
+    <div class="cols" style="align-items:start">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <p style="font-size:20px">Um <strong>CSV por UF</strong> com os trechos críticos, gerado todo dia pelo Dagster depois do <code>dbt build</code>, para escolher onde pôr viatura e fiscalização e onde pedir obra ao DNIT.</p>
+        <div class="cartao"><p><strong>Exemplo, MG:</strong> BR-381 km 480–490, no top 50 em todos os 19 anos. Em 2025, 8º trecho do país, 67 graves e 9 mortos.</p></div>
+        <div class="cols" style="gap:14px">
+          <div class="cartao num"><span class="v">135</span><span class="r">trechos críticos em 21 UFs</span></div>
+          <div class="cartao num"><span class="v">20 ms</span><span class="r">para gerar e publicar</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="surpresa"><b>Surpresa</b><p>CSV, tabela e API <strong>custam o mesmo</strong> (15–20 ms). A escolha saiu da disponibilidade.</p></div>
+        <div class="decisao"><b>Decisão: a opção nula ganhou</b><p>Destino fora do ar: o CSV falha em 18 ms e a PRF continua com a geração anterior. Consultando o banco, ela espera 3,2 s e fica sem nada. Troca atômica do link <code>atual</code>, manifesto com SHA-256.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · REVISÃO ADRs -->
+<section class="slide" data-cap="<b>E4</b> · Portfólio de ADRs" data-fala="maria">
+  <div class="corpo">
+    <h2>Seis decisões, com os gatilhos relidos em 23/11</h2>
+    <table style="font-size:17px">
+      <tr><th>ADR</th><th>Decisão</th><th>Gatilho</th></tr>
+      <tr><td>0001</td><td>Origem insert-only, versionada por lote</td><td>Não disparou (origem 2,8 GB). Comparação das republicações nunca medida</td></tr>
+      <tr><td>0002</td><td>PostGIS</td><td>Não: município e relevo entraram com GiST</td></tr>
+      <tr><td>0003</td><td>Dataset completo</td><td>Não: 36 do top 50 de 2016 seguem em 2017 (35–41 nos outros anos)</td></tr>
+      <tr style="background:#24123a"><td><strong style="color:var(--coral)">0004</strong></td><td>Lote em Delta + CDC</td><td><strong style="color:var(--coral)">Disparou:</strong> nenhum consumidor lê o Delta. Mantida</td></tr>
+      <tr><td>0005</td><td>dbt + Dagster</td><td>Não, mas o <code>dbt build</code> dobrou em três semanas</td></tr>
+      <tr><td>0006</td><td>CSV agendado para a PRF</td><td>Proposto na E4</td></tr>
+    </table>
+    <div class="surpresa"><b>Surpresa</b><p>O gatilho do 0004 disparou ao contrário do previsto: <strong>não faltou formato a um consumidor, faltou consumidor</strong>. O dbt transforma dentro do PostgreSQL.</p></div>
+  </div>
+</section>
+
+<!-- 14 · PERFIL -->
+<section class="slide" data-cap="<b>Enriquecimento</b> · Perfil dos trechos" data-fala="cibelly">
+  <div class="corpo">
+    <h2>O ponto negro típico é a <em>travessia urbana</em> em pista dupla</h2>
+    <div class="cols" style="grid-template-columns:1.2fr 1fr;align-items:start">
+      <div class="duas">
+        <div class="legenda"><span><i style="background:var(--coral)"></i>Pontos negros (96 trechos)</span><span><i style="background:var(--roxo)"></i>Demais trechos</span></div>
+        <div class="barras" style="gap:14px">
+          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Área urbana</span><div class="trilho"><div class="b coral" style="width:75%" title="Pontos negros: 87,4%"><span>87,4%</span></div><div class="b roxo" style="width:30%" title="Demais: 34,9%"><span>34,9%</span></div></div></div>
+          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Pista simples</span><div class="trilho"><div class="b coral" style="width:20.4%" title="Pontos negros: 23,8%"><span>23,8%</span></div><div class="b roxo" style="width:60.3%" title="Demais: 70,4%"><span>70,4%</span></div></div></div>
+          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Curva</span><div class="trilho"><div class="b coral" style="width:8.4%" title="Pontos negros: 9,8%"><span>9,8%</span></div><div class="b roxo" style="width:19.2%" title="Demais: 22,4%"><span>22,4%</span></div></div></div>
+          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Noite</span><div class="trilho"><div class="b coral" style="width:34.3%" title="Pontos negros: 40,0%"><span>40,0%</span></div><div class="b roxo" style="width:35%" title="Demais: 40,9%"><span>40,9%</span></div></div></div>
+          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Chuva</span><div class="trilho"><div class="b coral" style="width:8%" title="Pontos negros: 9,3%"><span>9,3%</span></div><div class="b roxo" style="width:11.1%" title="Demais: 13,0%"><span>13,0%</span></div></div></div>
+        </div>
+        <p style="font-size:14px;margin-top:10px;color:var(--fraco)">% dos acidentes graves · ponto negro = 3+ anos no top 50 (1,3% dos trechos, 17,4% dos graves)</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="cartao"><p><strong>Colisão traseira</strong> lidera em 48% dos pontos negros (12% nos demais); <strong>atropelamento</strong>, 19% (6%). Nos demais, a colisão frontal: 42%.</p></div>
+        <div class="surpresa"><b>Surpresa</b><p>A própria issue supunha o contrário: "mais pista simples nos pontos negros".</p></div>
+        <p style="font-size:16px">É comparação, não causa: o volume de tráfego não está nos dados da PRF.</p>
+        <p style="font-size:16px"><strong>Relevo:</strong> os pontos negros ficam nas planícies (27% contra 6%), mas isso mede o litoral urbanizado, e não o terreno. Por isso saiu do painel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · APRENDIZADOS -->
+<section class="slide" data-cap="Fechamento" data-fala="todas">
+  <div class="corpo">
+    <h2>O que aprendemos</h2>
+    <div class="cols3" style="align-items:stretch">
+      <div class="cartao" style="border-top:4px solid var(--ana)"><p style="font-size:14px;font-weight:700;color:var(--ana);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Ana</p><h3 style="font-size:22px">O dado público tem gente dentro</h3><p>Anonimizado não é anônimo: quatro campos reidentificam 93% das pessoas.</p></div>
+      <div class="cartao" style="border-top:4px solid var(--cibelly)"><p style="font-size:14px;font-weight:700;color:var(--cibelly);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Cibelly</p><h3 style="font-size:22px">A fonte muda sem avisar</h3><p>Conferir, versionar e guardar o histórico em vez de sobrescrever foi o que segurou o projeto.</p></div>
+      <div class="cartao" style="border-top:4px solid var(--maria)"><p style="font-size:14px;font-weight:700;color:var(--maria);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Maria</p><h3 style="font-size:22px">Decidir medindo, e revisar</h3><p>A opção nula ganhou mais de uma vez, e um gatilho disparou de um jeito que ninguém previu.</p></div>
+    </div>
+    <div class="cols4">
+      <div class="cartao num"><span class="v">13,2 mi</span><span class="r">linhas no banco</span></div>
+      <div class="cartao num"><span class="v">6</span><span class="r">ADRs com medição</span></div>
+      <div class="cartao num"><span class="v">0 erros</span><span class="r">em 190 itens do <code>dbt build</code> (1 aviso conhecido)</span></div>
+      <div class="cartao num"><span class="v">1</span><span class="r">comando para subir tudo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · OBRIGADA -->
+<section class="slide capa" data-cap="Fechamento" data-fala="todas">
+  <div class="corpo" style="gap:26px">
+    <h1><span class="ponto"></span>Obrigada!</h1>
+    <p class="lead" style="font-size:28px;color:var(--texto)">Perguntas?</p>
+    <div class="codigo" style="max-width:820px">git clone https://github.com/cibelinda/Engenharia-Dados-Seguranca-Viaria<br>docker compose up --build -d<br><span class="c"># painel em :8501 · Dagster em :3000</span></div>
+    <p style="font-size:18px">Site: <strong>cibelinda.github.io/Engenharia-Dados-Seguranca-Viaria</strong></p>
+  </div>
+</section>
+
+<!-- 17 · APÊNDICE -->
+<section class="slide capa" data-cap="Apêndice" data-fala="todas">
+  <div class="corpo" style="gap:22px">
+    <h1 style="font-size:56px">Apêndice</h1>
+    <p class="lead" style="font-size:26px;color:var(--texto)">Da E1 à E3, para a arguição: fonte, carga, testes, PostGIS, lote e CDC, dbt, IBGE, Dagster e relevo.</p>
+  </div>
+</section>
+
+<!-- 18 · EQUIPE -->
 <section class="slide" data-cap="Abertura" data-fala="ana">
   <div class="corpo">
     <h2>Três pessoas, partes independentes, um contrato</h2>
@@ -145,20 +434,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 3 · PROBLEMA -->
-<section class="slide" data-cap="Abertura" data-fala="ana">
-  <div class="corpo">
-    <p style="font-size:18px;color:var(--roxo-claro);font-weight:700;letter-spacing:.06em;text-transform:uppercase">O problema</p>
-    <h2><em>Black spot</em>, ponto negro: o trecho onde os acidentes se concentram</h2>
-    <p class="lead">Encontrá-lo separa o problema da via do acidente isolado, e diz onde intervir primeiro.</p>
-    <div class="cartao" style="border-color:var(--roxo);padding:28px 32px;margin-top:10px">
-      <p style="font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--roxo-claro);font-weight:700;margin-bottom:8px">Pergunta de gestão</p>
-      <p style="font-size:28px;line-height:1.35;color:var(--texto)">Quais <strong>trechos de 10 km</strong> das rodovias federais concentraram mais acidentes com <strong>mortos ou feridos graves</strong> entre 2007 e 2025, e esses trechos <span style="color:var(--coral)">se mantêm de um ano para o outro</span>?</p>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · LINHA DO TEMPO -->
+<!-- 19 · LINHA DO TEMPO -->
 <section class="slide" data-cap="Abertura" data-fala="ana">
   <div class="corpo">
     <h2>O caminho: seis etapas em nove semanas</h2>
@@ -181,7 +457,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 5 · A FONTE -->
+<!-- 20 · A FONTE -->
 <section class="slide" data-cap="<b>E1</b> · Reconhecimento" data-fala="cibelly">
   <div class="corpo">
     <h2>A fonte: dados abertos da PRF, que <em>não chegam prontos</em></h2>
@@ -202,7 +478,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 6 · AQUISIÇÃO -->
+<!-- 21 · AQUISIÇÃO -->
 <section class="slide" data-cap="<b>E1</b> · Aquisição" data-fala="cibelly">
   <div class="corpo">
     <h2>Aquisição reproduzível: cada arquivo com a sua impressão digital</h2>
@@ -216,7 +492,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 7 · ESTEIRA -->
+<!-- 22 · ESTEIRA -->
 <section class="slide" data-cap="<b>E1</b> · Esteira e carga" data-fala="ana">
   <div class="corpo">
     <h2>Um comando sobe tudo: <code style="font-size:.8em">docker compose up</code></h2>
@@ -240,7 +516,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 8 · ADR 0001 -->
+<!-- 23 · ADR 0001 -->
 <section class="slide" data-cap="<b>E1</b> · Modelagem · ADR 0001" data-fala="maria">
   <div class="corpo">
     <h2>Guardar o histórico em vez de sobrescrever</h2>
@@ -259,7 +535,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 9 · TESTES -->
+<!-- 24 · TESTES -->
 <section class="slide" data-cap="<b>E1</b> · Testes de dados" data-fala="maria">
   <div class="corpo">
     <h2>Testes que procuram o que o dado tem de sujo</h2>
@@ -276,7 +552,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 10 · CORREÇÕES -->
+<!-- 25 · CORREÇÕES -->
 <section class="slide" data-cap="<b>Release 1</b> · Correções da E1" data-fala="cibelly">
   <div class="corpo">
     <h2>A avaliação da E1 trouxe duas correções</h2>
@@ -294,7 +570,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 11 · POSTGIS -->
+<!-- 26 · POSTGIS -->
 <section class="slide" data-cap="<b>Release 1</b> · ADR 0002" data-fala="cibelly">
   <div class="corpo">
     <h2>O PostGIS medido, e o que ele revelou</h2>
@@ -313,7 +589,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 12 · LOTE -->
+<!-- 27 · LOTE -->
 <section class="slide" data-cap="<b>E2</b> · Ingestão em lote" data-fala="ana">
   <div class="corpo">
     <h2>Camada analítica: lote incremental para Delta Lake</h2>
@@ -328,7 +604,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 13 · CDC -->
+<!-- 28 · CDC -->
 <section class="slide" data-cap="<b>E2</b> · Captura de mudanças" data-fala="cibelly">
   <div class="corpo">
     <h2>CDC: cada mudança no banco vira um evento, em ~1 s</h2>
@@ -349,7 +625,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 14 · ADR 0004 -->
+<!-- 29 · ADR 0004 -->
 <section class="slide" data-cap="<b>E2</b> · ADR 0004" data-fala="maria">
   <div class="corpo">
     <h2>Por que o lote é o caminho principal, e o CDC a trilha</h2>
@@ -371,7 +647,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 15 · DBT -->
+<!-- 30 · DBT -->
 <section class="slide" data-cap="<b>E3</b> · Transformação em dbt" data-fala="cibelly">
   <div class="corpo">
     <h2>dbt em camadas: um vocabulário só, e "não sei" vira NULL</h2>
@@ -391,7 +667,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 16 · DIMENSIONAL -->
+<!-- 31 · DIMENSIONAL -->
 <section class="slide" data-cap="<b>E3</b> · Modelo dimensional" data-fala="cibelly">
   <div class="corpo">
     <h2>Uma estrela, e uma tabela de consumo com contrato</h2>
@@ -399,7 +675,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="cartao" style="border-color:var(--roxo)"><h3><code>fct_ocorrencia</code></h3><p>2,2 mi linhas · <code>grave</code>, <code>coordenada_confiavel</code></p></div>
         <div class="cols3" style="gap:12px">
-          <div class="cartao"><h3 style="font-size:16px"><code>dim_trecho</code></h3><p style="font-size:15px">7.544 trechos de 10 km</p></div>
+          <div class="cartao"><h3 style="font-size:16px"><code>dim_trecho</code></h3><p style="font-size:15px">7.551 trechos de 10 km</p></div>
           <div class="cartao"><h3 style="font-size:16px"><code>dim_tempo</code></h3><p style="font-size:15px"><code>ano_completo</code></p></div>
           <div class="cartao"><h3 style="font-size:16px"><code>dim_causa</code></h3><p style="font-size:15px">6 grupos</p></div>
         </div>
@@ -417,7 +693,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 17 · IBGE -->
+<!-- 32 · IBGE -->
 <section class="slide" data-cap="<b>E3</b> · Segunda fonte: IBGE" data-fala="ana">
   <div class="corpo">
     <h2>O município de cada acidente: só <em>14</em> em 2,2 milhões ficaram sem</h2>
@@ -437,7 +713,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 18 · DAGSTER -->
+<!-- 33 · DAGSTER -->
 <section class="slide" data-cap="<b>E3</b> · Orquestração · ADR 0005" data-fala="maria">
   <div class="corpo">
     <h2>Dagster: a esteira que sabe o que aconteceu</h2>
@@ -454,174 +730,7 @@ td{color:var(--suave)} td strong{color:var(--texto)}
   </div>
 </section>
 
-<!-- 19 · RESPOSTA -->
-<section class="slide" data-cap="<b>E3</b> · A resposta" data-fala="ana">
-  <div class="corpo">
-    <h2>A resposta: <em>7 trechos</em> estiveram entre os 50 piores em todos os 19 anos</h2>
-    <div class="cols" style="grid-template-columns:1.25fr 1fr;align-items:start">
-      <div class="mapa-trechos">
-        <div class="trecho"><i></i>BR-101/SC km 200–210<small>pior de 2025</small></div>
-        <div class="trecho"><i></i>BR-101/SC km 210–220</div>
-        <div class="trecho"><i></i>BR-101/ES km 260–270</div>
-        <div class="trecho"><i></i>BR-316/PI km 0–10</div>
-        <div class="trecho"><i></i>BR-381/MG km 480–490</div>
-        <div class="trecho"><i></i>BR-040/MG km 520–530</div>
-        <div class="trecho"><i></i>BR-277/PR km 0–10</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="cartao num"><span class="v coral">125</span><span class="r">acidentes graves no pior trecho de 2025, BR-101/SC km 200–210</span></div>
-        <div class="cartao num"><span class="v">135</span><span class="r">trechos estiveram alguma vez entre os 50 piores de um ano</span></div>
-        <p style="font-size:16px">A posição é <strong>relativa ao ano</strong>: o BR-Brasil registrava o dobro de acidentes do BAT.</p>
-      </div>
-    </div>
-    <p style="font-size:18px">Sim, <strong>os pontos negros se mantêm</strong>: não são o acaso de um ano. O painel (Streamlit) mostra o ranking de trechos e de municípios.</p>
-  </div>
-</section>
-
-<!-- 20 · MÉTRICAS -->
-<section class="slide" data-cap="<b>E4</b> · Métricas e linhagem" data-fala="cibelly">
-  <div class="corpo">
-    <h2>Cada métrica definida num lugar só</h2>
-    <p class="lead">Até a E3, "grave" estava escrito em dois modelos, e o painel fazia o próprio <code>rank()</code>. Mudar a regra num lugar faria os números deixarem de bater, sem nenhum teste falhar.</p>
-    <div class="cols3">
-      <div class="cartao"><h3><code>graves</code></h3><p>mortos &gt; 0 ou feridos graves &gt; 0</p></div>
-      <div class="cartao"><h3><code>graves_por_100_mil</code></h3><p>graves do município ÷ população</p></div>
-      <div class="cartao"><h3><code>anos_no_top_50</code></h3><p>em quantos anos o trecho ficou no top 50</p></div>
-    </div>
-    <div class="fluxo">
-      <div class="passo"><b>Regra</b><span>macro SQL no dbt</span></div>
-      <div class="passo"><b>Descrição</b><span>bloco <code>doc()</code> único</span></div>
-      <div class="passo"><b>Agregação</b><span>camada semântica (MetricFlow)</span></div>
-      <div class="passo aceso"><b>Linhagem</b><span>PRF e IBGE até o painel e o ETL, no <code>dbt docs</code></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 21 · LGPD -->
-<section class="slide" data-cap="<b>E4</b> · LGPD" data-fala="ana">
-  <div class="corpo">
-    <h2>Sem nome nem CPF, mas <em>93%</em> das pessoas são reidentificáveis</h2>
-    <div class="cols" style="align-items:start">
-      <div>
-        <p style="font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--fraco);margin-bottom:10px">Pessoas únicas na combinação (4,4 mi pessoas)</p>
-        <div class="barras">
-          <div class="barra" style="grid-template-columns:260px 1fr"><span class="rot">dia + município + sexo + idade</span><div class="trilho"><div class="b coral" style="width:76%" title="93,1%"><span>93,1%</span></div></div></div>
-          <div class="barra" style="grid-template-columns:260px 1fr"><span class="rot">mês + município + sexo + faixa</span><div class="trilho"><div class="b roxo" style="width:14.5%" title="17,8%"><span>17,8%</span></div></div></div>
-          <div class="barra" style="grid-template-columns:260px 1fr"><span class="rot">ano + município + sexo + faixa</span><div class="trilho"><div class="b roxo" style="width:1.9%" title="2,3%"><span>2,3%</span></div></div></div>
-          <div class="barra" style="grid-template-columns:260px 1fr"><span class="rot">ano + UF + sexo + faixa</span><div class="trilho"><div class="b roxo" style="width:0%" title="0,0%"><span>0,0%</span></div></div></div>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="cartao"><p>A notícia de um acidente ("homem de 34 anos morre na BR-101 em Palhoça") traz exatamente essas quatro informações. Junto com a base, revela o <strong>estado físico</strong>: dado de saúde, <strong>sensível</strong>.</p></div>
-        <div class="decisao"><b>Decisão</b><p>Generalizar resolve. As tabelas de consumo só têm contagens, e o mapa não tem data, hora nem pessoa.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 22 · ACESSO -->
-<section class="slide" data-cap="<b>E4</b> · Controle de acesso" data-fala="ana">
-  <div class="corpo">
-    <h2>Privilégio mínimo: o mesmo <code style="font-size:.8em">SELECT</code>, três respostas</h2>
-    <table>
-      <tr><th>Usuário</th><th>Vê</th><th>UFs</th><th>Ocorrências</th></tr>
-      <tr><td><strong>blackspot</strong></td><td>tudo (carga, dbt, orquestração)</td><td>27</td><td><strong>2.256.084</strong></td></tr>
-      <tr><td><strong>analista_df</strong></td><td>a própria UF, pessoa sem dado pessoal</td><td>1</td><td><strong>22.647</strong></td></tr>
-      <tr><td><strong>analista_sc</strong></td><td>a própria UF, pessoa sem dado pessoal</td><td>1</td><td><strong>248.563</strong></td></tr>
-      <tr><td><strong>painel_leitor</strong></td><td>só <code>analitico_marts</code></td><td>—</td><td>—</td></tr>
-    </table>
-    <div class="cols">
-      <div class="cartao"><h3>Recorte de linha</h3><p><em>Row level security</em> na <code>ocorrencia</code>; a UF do analista fica numa tabela que ele não lê.</p></div>
-      <div class="cartao"><h3>Recorte de coluna</h3><p>Da <code>pessoa</code>, sem idade, sexo, nacionalidade e naturalidade.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 23 · ETL REVERSO -->
-<section class="slide" data-cap="<b>E4</b> · ETL reverso · ADR 0006" data-fala="maria">
-  <div class="corpo">
-    <h2>Devolver o dado a quem decide: a PRF de cada UF</h2>
-    <div class="cols" style="align-items:start">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <p style="font-size:20px">Um <strong>CSV por UF</strong> com os trechos críticos, gerado todo dia pelo Dagster depois do <code>dbt build</code>, para escolher onde pôr viatura e fiscalização e onde pedir obra ao DNIT.</p>
-        <div class="cartao"><p><strong>Exemplo, MG:</strong> BR-381 km 480–490, no top 50 em todos os 19 anos. Em 2025, 8º trecho do país, 67 graves e 9 mortos.</p></div>
-        <div class="cols" style="gap:14px">
-          <div class="cartao num"><span class="v">135</span><span class="r">trechos críticos em 21 UFs</span></div>
-          <div class="cartao num"><span class="v">20 ms</span><span class="r">para gerar e publicar</span></div>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="surpresa"><b>Surpresa</b><p>CSV, tabela e API <strong>custam o mesmo</strong> (15–20 ms). A escolha saiu da disponibilidade.</p></div>
-        <div class="decisao"><b>Decisão: a opção nula ganhou</b><p>Destino fora do ar: o CSV falha em 18 ms e a PRF continua com a geração anterior. Consultando o banco, ela espera 3,2 s e fica sem nada. Troca atômica do link <code>atual</code>, manifesto com SHA-256.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 24 · REVISÃO ADRs -->
-<section class="slide" data-cap="<b>E4</b> · Portfólio de ADRs" data-fala="maria">
-  <div class="corpo">
-    <h2>Seis decisões, com os gatilhos relidos em 23/11</h2>
-    <table style="font-size:17px">
-      <tr><th>ADR</th><th>Decisão</th><th>Gatilho</th></tr>
-      <tr><td>0001</td><td>Origem insert-only, versionada por lote</td><td>Não disparou (origem 2,8 GB). Comparação das republicações nunca medida</td></tr>
-      <tr><td>0002</td><td>PostGIS</td><td>Não: município e relevo entraram com GiST</td></tr>
-      <tr><td>0003</td><td>Dataset completo</td><td>Não: 36 do top 50 de 2016 seguem em 2017 (35–41 nos outros anos)</td></tr>
-      <tr style="background:#24123a"><td><strong style="color:var(--coral)">0004</strong></td><td>Lote em Delta + CDC</td><td><strong style="color:var(--coral)">Disparou:</strong> nenhum consumidor lê o Delta. Mantida</td></tr>
-      <tr><td>0005</td><td>dbt + Dagster</td><td>Não, mas o <code>dbt build</code> dobrou em três semanas</td></tr>
-      <tr><td>0006</td><td>CSV agendado para a PRF</td><td>Proposto na E4</td></tr>
-    </table>
-    <div class="surpresa"><b>Surpresa</b><p>O gatilho do 0004 disparou ao contrário do previsto: <strong>não faltou formato a um consumidor, faltou consumidor</strong>. O dbt transforma dentro do PostgreSQL.</p></div>
-  </div>
-</section>
-
-<!-- 25 · MAPA -->
-<section class="slide" data-cap="<b>Enriquecimento</b> · Mapa" data-fala="ana">
-  <div class="corpo">
-    <h2>"O painel mostra <em>onde</em>, mas não <em>por quê</em>"</h2>
-    <p class="lead">Feedback da professora na apresentação de 18/11. Três issues independentes, uma por pessoa: <strong>mapa</strong>, <strong>perfil do trecho</strong> e <strong>relevo</strong>.</p>
-    <div class="cols3">
-      <div class="cartao"><h3>Círculos</h3><p>um por trecho: tamanho = graves no ano; cor = anos no top 50</p></div>
-      <div class="cartao"><h3>Mancha de densidade</h3><p>os 134 mil graves com coordenada confiável</p></div>
-      <div class="cartao"><h3>Municípios</h3><p>graves por 100 mil hab.; cinza abaixo de 10 graves</p></div>
-    </div>
-    <div class="cols">
-      <ul class="lista">
-        <li>Ficha do trecho: graves, mortos, perfil e relevo</li>
-        <li>Contornos simplificados: de 100 MB para 3 MB</li>
-        <li>O painel não calcula número: só junta pela chave</li>
-      </ul>
-      <div class="cartao"><p>Pontos de 2019–2024 com coordenada padrão <strong>ficam fora</strong> do mapa; antes de 2017 não há coordenada, e o mapa avisa.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 26 · PERFIL -->
-<section class="slide" data-cap="<b>Enriquecimento</b> · Perfil dos trechos" data-fala="cibelly">
-  <div class="corpo">
-    <h2>O ponto negro típico é a <em>travessia urbana</em> em pista dupla</h2>
-    <div class="cols" style="grid-template-columns:1.2fr 1fr;align-items:start">
-      <div class="duas">
-        <div class="legenda"><span><i style="background:var(--coral)"></i>Pontos negros (96 trechos)</span><span><i style="background:var(--roxo)"></i>Demais trechos</span></div>
-        <div class="barras" style="gap:14px">
-          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Área urbana</span><div class="trilho"><div class="b coral" style="width:75%" title="Pontos negros: 87,4%"><span>87,4%</span></div><div class="b roxo" style="width:30%" title="Demais: 34,9%"><span>34,9%</span></div></div></div>
-          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Pista simples</span><div class="trilho"><div class="b coral" style="width:20.4%" title="Pontos negros: 23,8%"><span>23,8%</span></div><div class="b roxo" style="width:60.3%" title="Demais: 70,4%"><span>70,4%</span></div></div></div>
-          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Curva</span><div class="trilho"><div class="b coral" style="width:8.4%" title="Pontos negros: 9,8%"><span>9,8%</span></div><div class="b roxo" style="width:19.2%" title="Demais: 22,4%"><span>22,4%</span></div></div></div>
-          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Noite</span><div class="trilho"><div class="b coral" style="width:34.3%" title="Pontos negros: 40,0%"><span>40,0%</span></div><div class="b roxo" style="width:35%" title="Demais: 40,9%"><span>40,9%</span></div></div></div>
-          <div class="barra" style="grid-template-columns:150px 1fr"><span class="rot">Chuva</span><div class="trilho"><div class="b coral" style="width:8%" title="Pontos negros: 9,3%"><span>9,3%</span></div><div class="b roxo" style="width:11.1%" title="Demais: 13,0%"><span>13,0%</span></div></div></div>
-        </div>
-        <p style="font-size:14px;margin-top:10px;color:var(--fraco)">% dos acidentes graves · ponto negro = 3+ anos no top 50 (1,3% dos trechos, 17,4% dos graves)</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="cartao"><p><strong>Colisão traseira</strong> lidera em 48% dos pontos negros (12% nos demais); <strong>atropelamento</strong>, 19% (6%). Nos demais, a colisão frontal: 42%.</p></div>
-        <div class="surpresa"><b>Surpresa</b><p>A própria issue supunha o contrário: "mais pista simples nos pontos negros".</p></div>
-        <p style="font-size:16px">É comparação, não causa: o volume de tráfego não está nos dados da PRF.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 27 · RELEVO -->
+<!-- 34 · RELEVO -->
 <section class="slide" data-cap="<b>Enriquecimento</b> · Relevo do IBGE" data-fala="maria">
   <div class="corpo">
     <h2>Os pontos negros estão nas <em>planícies</em>, não nas serras</h2>
@@ -642,34 +751,6 @@ td{color:var(--suave)} td strong{color:var(--texto)}
         <div class="surpresa"><b>Hipótese</b><p>O relevo está medindo <strong>urbanização e tráfego</strong>, e não o terreno. Ainda não verificada.</p></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 28 · APRENDIZADOS -->
-<section class="slide" data-cap="Fechamento" data-fala="todas">
-  <div class="corpo">
-    <h2>O que aprendemos</h2>
-    <div class="cols3" style="align-items:stretch">
-      <div class="cartao" style="border-top:4px solid var(--ana)"><p style="font-size:14px;font-weight:700;color:var(--ana);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Ana</p><h3 style="font-size:22px">O dado público tem gente dentro</h3><p>Anonimizado não é anônimo: quatro campos reidentificam 93% das pessoas.</p></div>
-      <div class="cartao" style="border-top:4px solid var(--cibelly)"><p style="font-size:14px;font-weight:700;color:var(--cibelly);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Cibelly</p><h3 style="font-size:22px">A fonte muda sem avisar</h3><p>Conferir, versionar e guardar o histórico em vez de sobrescrever foi o que segurou o projeto.</p></div>
-      <div class="cartao" style="border-top:4px solid var(--maria)"><p style="font-size:14px;font-weight:700;color:var(--maria);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Maria</p><h3 style="font-size:22px">Decidir medindo, e revisar</h3><p>A opção nula ganhou mais de uma vez, e um gatilho disparou de um jeito que ninguém previu.</p></div>
-    </div>
-    <div class="cols4">
-      <div class="cartao num"><span class="v">13,2 mi</span><span class="r">linhas no banco</span></div>
-      <div class="cartao num"><span class="v">6</span><span class="r">ADRs com medição</span></div>
-      <div class="cartao num"><span class="v">134/134</span><span class="r">itens no <code>dbt build</code></span></div>
-      <div class="cartao num"><span class="v">1</span><span class="r">comando para subir tudo</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 29 · OBRIGADA -->
-<section class="slide capa" data-cap="Fechamento" data-fala="todas">
-  <div class="corpo" style="gap:26px">
-    <h1><span class="ponto"></span>Obrigada!</h1>
-    <p class="lead" style="font-size:28px;color:var(--texto)">Perguntas?</p>
-    <div class="codigo" style="max-width:820px">git clone https://github.com/cibelinda/Engenharia-Dados-Seguranca-Viaria<br>docker compose up --build -d<br><span class="c"># painel em :8501 · Dagster em :3000</span></div>
-    <p style="font-size:18px">Site: <strong>cibelinda.github.io/Engenharia-Dados-Seguranca-Viaria</strong></p>
   </div>
 </section>
 
