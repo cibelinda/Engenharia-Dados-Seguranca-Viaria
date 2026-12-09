@@ -61,8 +61,15 @@ testes de dados são pulados; para rodá-los, veja "Testes de dados" abaixo.
 
 ## Entrega 4: plataforma completa, governada e defendida
 
-Em andamento. Divisão, contrato entre as partes e checklist em
-[`docs/e4/README.md`](docs/e4/README.md).
+Entregue (tag `e4`). Divisão, contrato entre as partes e checklist em
+[`docs/e4/README.md`](docs/e4/README.md): [métricas](docs/e4/metricas.md),
+[catálogo e linhagem](docs/e4/linhagem.md), [LGPD](docs/e4/lgpd.md),
+[controle de acesso](docs/e4/acesso.md), [ETL reverso](docs/e4/etl-reverso.md),
+[mapa](docs/e4/mapa.md) e [perfil dos trechos](docs/e4/perfil.md). O painel fica em
+http://localhost:8501 depois do `docker compose up`, e os CSVs dos trechos críticos para a PRF são
+gerados todo dia pelo Dagster, ou na hora com
+`docker compose run --rm orquestracao python -m orquestracao.etl_reverso`. Resumo com prints do
+painel no [site](https://cibelinda.github.io/Engenharia-Dados-Seguranca-Viaria/e4/).
 
 ## Entrega 3: camada analítica transformada, testada e orquestrada
 
