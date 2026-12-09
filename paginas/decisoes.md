@@ -1,6 +1,6 @@
 ---
 title: Decisões
-nav_order: 7
+nav_order: 8
 permalink: /decisoes/
 ---
 
@@ -46,7 +46,17 @@ no [repositório](https://github.com/cibelinda/Engenharia-Dados-Seguranca-Viaria
     anos foram reprocessados. O dbt custa 5,2 s por execução; o Airflow, o dobro da memória.</span>
     <span class="cartao-numero">Escolhido: dbt para transformar, Dagster para orquestrar</span>
   </div>
+  <div class="cartao">
+    <span class="cartao-titulo">Trechos críticos entregues por CSV agendado</span>
+    <span class="cartao-texto">CSV, tabela no banco e API custaram o mesmo para entregar a lista de uma
+    UF (15 a 20 ms). Decidiu a disponibilidade: com o destino fora do ar, o CSV falha em 18 ms e a PRF
+    continua com a geração anterior; consultando o banco, ela espera 3,2 s e fica sem nada.</span>
+    <span class="cartao-numero">Escolhido: CSV por UF, empurrado todo dia (ADR 0006)</span>
+  </div>
 </div>
+
+Os gatilhos de revisão das seis decisões foram relidos em 23/11/2026; o do ADR 0004 disparou. A
+tabela completa está na [Entrega final](../e4/#os-seis-adrs-com-os-gatilhos-relidos).
 
 ## A escolha da ingestão em números
 

@@ -8,14 +8,14 @@ permalink: /modelo-analitico/
 
 A origem guarda o que a PRF publicou, sem corrigir. Para responder à pergunta, o **dbt**
 transforma essa origem em camadas, dentro do próprio PostgreSQL: limpa o vocabulário, monta um
-**modelo dimensional** (fato e dimensões) e entrega duas tabelas de consumo, que o painel lê.
+**modelo dimensional** (fato e dimensões) e entrega as tabelas de consumo que o painel e o ETL reverso leem.
 Uma segunda fonte, o **IBGE**, liga cada acidente ao seu município.
 
 <div class="numeros" markdown="0">
   <div class="numero"><span class="valor">7 trechos</span><span class="rotulo">entre os 50 mais graves em todos os 19 anos completos</span></div>
   <div class="numero"><span class="valor">105.942</span><span class="rotulo">linhas na resposta: um trecho por ano</span></div>
   <div class="numero"><span class="valor">14</span><span class="rotulo">acidentes em 2,2 mi ficaram sem município</span></div>
-  <div class="numero"><span class="valor">79 de 79</span><span class="rotulo">modelos e testes passando no <code>dbt build</code></span></div>
+  <div class="numero"><span class="valor">0 erros</span><span class="rotulo">em 190 modelos e testes do <code>dbt build</code></span></div>
 </div>
 
 ## A resposta
@@ -72,7 +72,7 @@ flowchart LR
 |---|---|---|
 | **staging** | view | Uma por tabela de origem: limpa, sem mudar o nome das colunas |
 | **intermediate** | tabela | A ligação acidente → município |
-| **marts** | tabela | Fato, dimensões e as duas tabelas de consumo |
+| **marts** | tabela | Fato, dimensões e as tabelas de consumo (riscos, listas, resumo, causas, mapa) |
 
 ## Limpeza: um vocabulário só
 
@@ -132,7 +132,7 @@ erDiagram
 | Modelo | Uma linha é | Linhas |
 |---|---|---|
 | `fct_ocorrencia` | um acidente, na versão vigente de cada ano | 2.243.584 |
-| `dim_trecho` | um trecho de 10 km: BR + UF + faixa de km | 7.544 |
+| `dim_trecho` | um trecho de 10 km: BR + UF + faixa de km, com o município principal | 7.551 |
 | `dim_tempo` | um dia, inclusive os sem acidente | 7.183 |
 | `dim_causa` | uma causa como a PRF escreveu | 101 |
 | `dim_municipio` | um município **em uma versão** (variação lenta) | uma por versão |

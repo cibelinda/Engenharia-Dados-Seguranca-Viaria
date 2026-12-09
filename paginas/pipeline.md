@@ -59,7 +59,7 @@ flowchart LR
 | **Camada analítica** | Lote incremental e captura de mudanças gravam tabelas Delta. [Detalhes](../camada-analitica/) |
 | **Modelo analítico** | O dbt limpa, monta o fato e as dimensões e as tabelas de consumo, e testa tudo. [Detalhes](../modelo-analitico/) |
 | **Orquestração** | O Dagster roda a esteira todo dia, com retry, backfill por ano e SLA de freshness. [Detalhes](../orquestracao/) |
-| **Painel** | Streamlit sobre as duas tabelas de consumo: trechos e municípios mais graves. |
+| **Painel** | Streamlit sobre as tabelas de consumo do dbt: mapa, trechos e municípios mais graves, com as causas ([Entrega final](../e4/)). |
 | **Testes** | 119 testes do pipeline (esquema, volume, reprocessamento, lote e CDC) e os testes de dados do dbt. |
 
 ## O modelo de dados

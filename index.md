@@ -9,7 +9,8 @@ permalink: /
   <p class="hero-texto">Um pipeline de dados sobre os acidentes nas rodovias federais brasileiras: dos
   arquivos abertos da Polícia Rodoviária Federal a um banco espacial com histórico de versões e a
   uma camada analítica em formato aberto, alimentada em lote e por captura de mudanças, e daí a um
-  modelo dimensional testado, orquestrado e consultado num painel.</p>
+  modelo dimensional testado, orquestrado e consultado num painel, e de volta à PRF: a superintendência
+  de cada UF recebe todo dia os seus trechos críticos, com catálogo, linhagem, LGPD e controle de acesso.</p>
   <p class="hero-pergunta"><strong>Pergunta:</strong> quais trechos de 10 km das rodovias federais
   concentraram mais acidentes com mortos ou feridos graves entre 2007 e 2025, e esses trechos se
   mantêm de um ano para o outro?</p>
@@ -26,7 +27,8 @@ primeiro.
   <div class="numero"><span class="valor">138 MB</span><span class="rotulo">a mesma informação em Delta com Parquet e zstd</span></div>
   <div class="numero"><span class="valor">~1 s</span><span class="rotulo">de uma mudança no banco até a camada analítica</span></div>
   <div class="numero"><span class="valor">7 trechos</span><span class="rotulo">entre os 50 mais graves em todos os anos de 2007 a 2025</span></div>
-  <div class="numero"><span class="valor">79 de 79</span><span class="rotulo">modelos e testes de dados passando no dbt</span></div>
+  <div class="numero"><span class="valor">0 erros</span><span class="rotulo">em 190 modelos e testes do <code>dbt build</code></span></div>
+  <div class="numero"><span class="valor">135</span><span class="rotulo">trechos críticos entregues todo dia à PRF, em 21 UFs</span></div>
   <div class="numero"><span class="valor">1 comando</span><span class="rotulo">sobe tudo do zero: <code>docker compose up</code></span></div>
 </div>
 
@@ -38,7 +40,7 @@ primeiro.
   <li><strong>Banco espacial</strong>PostgreSQL + PostGIS, histórico versionado</li>
   <li><strong>Camada analítica</strong>Delta em Parquet, por lote e por CDC</li>
   <li><strong>Modelo analítico</strong>dbt: fato, dimensões e testes</li>
-  <li><strong>Painel</strong>a resposta, orquestrada pelo Dagster</li>
+  <li><strong>Consumo</strong>painel com mapa e CSV para a PRF, orquestrados pelo Dagster</li>
 </ol>
 
 Os dados da PRF não chegam prontos: vêm de **dois sistemas de registro** com formatos diferentes e
@@ -48,9 +50,13 @@ guarda o histórico em vez de sobrescrever.
 ## Explore
 
 <div class="cartoes" markdown="0">
+  <a class="cartao" href="{{ '/e4/' | relative_url }}">
+    <span class="cartao-titulo">Entrega final (E4)</span>
+    <span class="cartao-texto">O painel funcionando, métricas, linhagem, LGPD, acesso, ETL reverso e os seis ADRs.</span>
+  </a>
   <a class="cartao" href="{{ '/apresentacao/' | relative_url }}">
     <span class="cartao-titulo">Apresentação final</span>
-    <span class="cartao-texto">Os slides da defesa: o projeto na ordem em que aconteceu, da E1 ao enriquecimento.</span>
+    <span class="cartao-texto">Os slides da defesa da E4, com os da E1 à E3 num apêndice.</span>
   </a>
   <a class="cartao" href="{{ '/entrega-final/' | relative_url }}">
     <span class="cartao-titulo">Apresentação da entrega final</span>
@@ -74,7 +80,7 @@ guarda o histórico em vez de sobrescrever.
   </a>
   <a class="cartao" href="{{ '/orquestracao/' | relative_url }}">
     <span class="cartao-titulo">Orquestração e painel</span>
-    <span class="cartao-texto">Dagster com retry, backfill e SLA de freshness, e o painel da resposta.</span>
+    <span class="cartao-texto">Dagster com retry, backfill e SLA de freshness, a esteira que alimenta o painel e o CSV.</span>
   </a>
   <a class="cartao" href="{{ '/decisoes/' | relative_url }}">
     <span class="cartao-titulo">Decisões</span>
@@ -115,4 +121,6 @@ docker compose run --rm tests    # 119 testes automatizados do pipeline
 ```
 
 Do zero, a subida leva cerca de 13 minutos. Rodar de novo não duplica nada. Depois, o painel fica
-em **http://localhost:8501** e o Dagster, com a esteira agendada, em **http://localhost:3000**.
+em **http://localhost:8501** e o Dagster, com a esteira agendada, em **http://localhost:3000**. Para
+gerar na hora os CSVs dos trechos críticos, sem esperar o agendamento:
+`docker compose run --rm orquestracao python -m orquestracao.etl_reverso`.

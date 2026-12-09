@@ -205,7 +205,7 @@ table.check{font-size:17px} table.check td,table.check th{padding:8px 12px}
       <div class="passo"><b>Camada analítica</b><span>Delta + Parquet zstd, por lote e por CDC</span><small>Debezium · Redpanda</small></div>
     </div>
     <div class="fluxo">
-      <div class="passo aceso"><b>Modelo</b><span>dbt: staging, fato e dimensões, marts, métricas</span><small>134 de 134 passando</small></div>
+      <div class="passo aceso"><b>Modelo</b><span>dbt: staging, fato e dimensões, marts, métricas</span><small>190 itens, 0 erros</small></div>
       <div class="passo"><b>Orquestração</b><span>Dagster: agenda diária, retry, backfill, SLA de 26 h</span><small>ADR 0005</small></div>
       <div class="passo aceso"><b>Consumo</b><span>painel com mapa (Streamlit) · CSV por UF para a PRF</span><small>papéis de acesso</small></div>
     </div>
@@ -224,7 +224,7 @@ table.check{font-size:17px} table.check td,table.check th{padding:8px 12px}
       <div class="cartao num"><span class="v roxo">138 MB</span><span class="r">a mesma informação em Delta com zstd</span></div>
       <div class="cartao num"><span class="v">14</span><span class="r">acidentes em 2,2 mi sem município</span></div>
       <div class="cartao num"><span class="v">~1 s</span><span class="r">de uma mudança no banco até o Delta, por CDC</span></div>
-      <div class="cartao num"><span class="v">119 + 134</span><span class="r">testes do pipeline e itens do <code>dbt build</code></span></div>
+      <div class="cartao num"><span class="v">119 + 190</span><span class="r">testes do pipeline e itens do <code>dbt build</code></span></div>
       <div class="cartao num"><span class="v">~13 min</span><span class="r">para subir tudo do zero; ~10 s depois</span></div>
     </div>
   </div>
@@ -476,7 +476,7 @@ table.check{font-size:17px} table.check td,table.check th{padding:8px 12px}
     </div>
     <div class="cols">
       <ul class="lista">
-        <li>Ficha do trecho: graves, mortos, perfil e relevo</li>
+        <li>Ficha do trecho: graves ano a ano, causas e perfil</li>
         <li>Contornos simplificados: de 100 MB para 3 MB</li>
         <li>Pontos sem data, hora nem pessoa (LGPD)</li>
       </ul>

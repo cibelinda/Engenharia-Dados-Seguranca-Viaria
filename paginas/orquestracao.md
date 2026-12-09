@@ -72,7 +72,7 @@ Os totais iguais antes e depois mostram que reprocessar não duplica nada.
 
 ## Freshness e SLA
 
-A métrica é a **idade** das duas tabelas que o painel lê, em horas desde o último `dbt build`
+A métrica é a **idade** das duas tabelas de risco (de onde saem as outras de consumo), em horas desde o último `dbt build`
 sem erro. O **SLA é de 26 h**: a esteira roda uma vez por dia, e as 2 h a mais cobrem as novas
 tentativas e uma execução na fila.
 
@@ -88,21 +88,30 @@ Esse último depende da PRF, e não da esteira, por isso fica fora do SLA.
 
 ## O painel
 
-Um painel em Streamlit, em `http://localhost:8501`, que lê só as duas tabelas de consumo.
+Um painel em Streamlit, em `http://localhost:8501`, que lê só tabelas de consumo do dbt, com o papel
+`painel_leitor`, e não calcula número nenhum.
 
 <div class="cartoes" markdown="0">
   <div class="cartao">
+    <span class="cartao-titulo">Mapa dos pontos negros</span>
+    <span class="cartao-texto">Um círculo por trecho, a mancha de densidade e os municípios por taxa.
+    Clicando num trecho, a ficha mostra os graves ano a ano e as principais causas.</span>
+    <span class="cartao-numero">lê mapa_trecho, mart_causa_trecho_ano</span>
+  </div>
+  <div class="cartao">
     <span class="cartao-titulo">Trechos mais graves</span>
-    <span class="cartao-texto">Os 20 trechos com mais acidentes graves no ano escolhido, e em quantos
-    anos cada trecho ficou entre os 50 piores: <strong>se os pontos negros se mantêm</strong>, a
-    segunda metade da pergunta.</span>
-    <span class="cartao-numero">lê mart_risco_trecho_ano</span>
+    <span class="cartao-texto">O resumo do ano, os 20 piores com o município, uma grade ano a ano que
+    mostra <strong>se os pontos negros se mantêm</strong>, e as causas no país.</span>
+    <span class="cartao-numero">lê mart_lista_trecho_ano, mart_resumo_ano</span>
   </div>
   <div class="cartao">
     <span class="cartao-titulo">Municípios mais perigosos</span>
-    <span class="cartao-texto">Acidentes graves por 100 mil habitantes e em número absoluto, com um
-    mínimo de graves no ano ajustável, para uma cidade pequena com um acidente não liderar o
-    ranking.</span>
-    <span class="cartao-numero">lê mart_risco_municipio_ano</span>
+    <span class="cartao-texto">Acidentes graves em número absoluto e por 100 mil habitantes, com um
+    mínimo ajustável, e as causas que pesam mais nas 20 cidades com mais graves.</span>
+    <span class="cartao-numero">lê mart_lista_municipio_ano, mart_risco_municipio_ano</span>
   </div>
 </div>
+
+![Mapa do painel com os trechos de 10 km com acidente grave em 2025]({{ '/assets/img/painel-mapa-brasil.webp' | relative_url }})
+
+Mais telas do painel funcionando, e o que cada uma responde, estão na [Entrega final](../e4/#o-painel-funcionando).
